@@ -1,5 +1,6 @@
 -- Visit/Appointment data
 -- Assign to institution IDs 1-10 based on the institution.sql data
+SET FOREIGN_KEY_CHECKS=0;
 
 -- Appointments for patient1 (John Doe) at Baptist Medical Center (id 6)
 INSERT INTO visit (patient_id, institution_id, visit_type, scheduled_at, status, reason) VALUES
@@ -32,3 +33,4 @@ INSERT INTO visit (patient_id, institution_id, visit_type, scheduled_at, status,
 (1, 6, 'CHECKUP', '2026-03-15 09:00:00', 'COMPLETED', 'Previous annual physical', 'All vitals normal'),
 (3, 6, 'LAB', '2026-03-20 08:00:00', 'COMPLETED', 'Lipid panel', 'Results within normal range'),
 (2, 8, 'CHECKUP', '2026-01-10 10:00:00', 'COMPLETED', 'Wellness checkup', 'Healthy, no concerns');
+SET FOREIGN_KEY_CHECKS=1;

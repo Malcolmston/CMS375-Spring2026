@@ -1,22 +1,6 @@
-DROP FUNCTION IF EXISTS addr_to_point;
-CREATE FUNCTION addr_to_point RETURNS STRING SONAME 'addr_to_point.so';
+DELIMITER $$
 
-DROP FUNCTION IF EXISTS is_valid_address;
-CREATE FUNCTION IF NOT EXISTS is_valid_address RETURNS INTEGER SONAME 'addr_to_point.so';
-
-DROP FUNCTION IF EXISTS nearest_addr;
-CREATE FUNCTION IF NOT EXISTS nearest_addr RETURNS STRING SONAME 'addr_to_point.so';
-
-DROP FUNCTION IF EXISTS nearest_point;
-CREATE FUNCTION IF NOT EXISTS nearest_point RETURNS STRING SONAME 'addr_to_point.so';
-
-DROP FUNCTION IF EXISTS address_parts;
-CREATE FUNCTION IF NOT EXISTS address_parts   RETURNS STRING  SONAME 'addr_to_point.so';
-
-DROP FUNCTION IF EXISTS address_zip;
-CREATE FUNCTION IF NOT EXISTS address_zip     RETURNS STRING  SONAME 'addr_to_point.so';
-
-DROP FUNCTION IF EXISTS has_user;
+DROP FUNCTION IF EXISTS has_user$$
 
 CREATE FUNCTION has_user(p_id INT)
     RETURNS BOOLEAN
@@ -39,14 +23,14 @@ BEGIN
     LIMIT 1;
 
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- user_exists_by_email checks if an active (non-deleted) user exists with the given email
 -- - p_email is the email address to check
 -- - Returns TRUE if an active user exists, FALSE otherwise
 -- ============================================================
-DROP FUNCTION IF EXISTS user_exists_by_email;
+DROP FUNCTION IF EXISTS user_exists_by_email$$
 
 CREATE FUNCTION user_exists_by_email(p_email VARCHAR(255))
     RETURNS BOOLEAN
@@ -60,14 +44,14 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_exists, FALSE);
-END;
+END$$
 
 -- ============================================================
 -- Is deleted checks if a user has been soft-deleted
 -- - p_id is the user's id
 -- - Returns true if deleted_at is set, false otherwise
 -- ============================================================
-DROP FUNCTION IF EXISTS is_deleted;
+DROP FUNCTION IF EXISTS is_deleted$$
 
 CREATE FUNCTION is_deleted(p_id INT)
     RETURNS BOOLEAN
@@ -81,7 +65,7 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_result, FALSE);
-END;
+END$$
 
 -- ============================================================
 -- Has role checks if a user with a given role exists
@@ -89,7 +73,7 @@ END;
 -- - p_role is the role to check for
 -- - Returns true if user exists, false otherwise
 -- ============================================================
-DROP FUNCTION IF EXISTS has_role;
+DROP FUNCTION IF EXISTS has_role$$
 
 CREATE FUNCTION has_role(p_user_id INT, p_role ENUM(
     'PATIENT','PHYSICIAN','NURSE','PHARMACIST','RADIOLOGIST','LAB_TECH',
@@ -107,9 +91,9 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_has_role, FALSE);
-END;
+END$$
 
-DROP FUNCTION IF EXISTS my_diagnosis;
+DROP FUNCTION IF EXISTS my_diagnosis$$
 
 CREATE FUNCTION my_diagnosis (
     user_id INT
@@ -134,13 +118,13 @@ BEGIN
       AND deleted_at IS NULL;
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 -- ============================================================
 -- Get active prescriptions returns all active prescriptions
 -- for a given patient as JSON
 -- - p_patient_id is the patient's user id
 -- ============================================================
-DROP FUNCTION IF EXISTS get_active_prescriptions;
+DROP FUNCTION IF EXISTS get_active_prescriptions$$
 CREATE FUNCTION get_active_prescriptions(p_patient_id INT)
     RETURNS JSON
     READS SQL DATA
@@ -160,14 +144,14 @@ BEGIN
     WHERE patient_id = p_patient_id
       AND status = 'active';
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- Get items for prescription returns all medicine line items
 -- on a given prescription as JSON
 -- - p_prescription_id is the prescription's id
 -- ============================================================
-DROP FUNCTION IF EXISTS get_items_for_prescription;
+DROP FUNCTION IF EXISTS get_items_for_prescription$$
 CREATE FUNCTION get_items_for_prescription(p_prescription_id INT)
     RETURNS JSON
     READS SQL DATA
@@ -189,13 +173,13 @@ BEGIN
     FROM prescription_item
     WHERE prescription_id = p_prescription_id;
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 -- ============================================================
 -- Check low stock returns all medicines where stock_quantity
 -- is at or below a given threshold as JSON
 -- - p_threshold is the minimum stock level to warn at
 -- ============================================================
-DROP FUNCTION IF EXISTS check_low_stock;
+DROP FUNCTION IF EXISTS check_low_stock$$
 CREATE FUNCTION check_low_stock(p_threshold INT)
     RETURNS JSON
     READS SQL DATA
@@ -212,13 +196,13 @@ BEGIN
     FROM medicine
     WHERE stock_quantity <= p_threshold;
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 -- ============================================================
 -- Get medicine by class returns all medicines belonging to
 -- a given drug class as JSON
 -- - p_drug_class is the class to filter by
 -- ============================================================
-DROP FUNCTION IF EXISTS get_medicine_by_class;
+DROP FUNCTION IF EXISTS get_medicine_by_class$$
 CREATE FUNCTION get_medicine_by_class(p_drug_class VARCHAR(50))
     RETURNS JSON
     READS SQL DATA
@@ -237,13 +221,13 @@ BEGIN
     FROM medicine
     WHERE drug_class = p_drug_class;
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 -- ============================================================
 -- check_drug_interactions takes two medicine IDs and returns
 -- any known interaction between them as JSON.
 -- IDs are sorted so the smaller is always agent_1_id.
 -- ============================================================
-DROP FUNCTION IF EXISTS check_drug_interactions;
+DROP FUNCTION IF EXISTS check_drug_interactions$$
 CREATE FUNCTION check_drug_interactions(p_medicine_id_1 INT, p_medicine_id_2 INT)
     RETURNS JSON
     READS SQL DATA
@@ -272,13 +256,13 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_result, JSON_OBJECT());
-END;
+END$$
 
 -- ============================================================
 -- check_vaccine_interaction takes two vaccine IDs and returns
 -- all medicines that interact with either vaccine as a JSON array.
 -- ============================================================
-DROP FUNCTION IF EXISTS check_vaccine_interaction;
+DROP FUNCTION IF EXISTS check_vaccine_interaction$$
 CREATE FUNCTION check_vaccine_interaction(p_vaccine_id_1 INT, p_vaccine_id_2 INT)
     RETURNS JSON
     READS SQL DATA
@@ -303,14 +287,14 @@ BEGIN
       AND deleted_at   IS NULL;
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 
 -- ============================================================
 -- check_interaction checks any two agents (medicine or vaccine).
 -- Enforces canonical order: 'medicine' < 'vaccine',
 -- same-type uses smaller ID first.
 -- ============================================================
-DROP FUNCTION IF EXISTS check_interaction;
+DROP FUNCTION IF EXISTS check_interaction$$
 CREATE FUNCTION check_interaction(
     p_type_1 ENUM('medicine','vaccine'), p_id_1 INT,
     p_type_2 ENUM('medicine','vaccine'), p_id_2 INT
@@ -355,13 +339,13 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_result, JSON_OBJECT());
-END;
+END$$
 
 -- ============================================================
 -- get_interactions_for_medicine returns all active interactions
 -- involving a given medicine ID as a JSON array.
 -- ============================================================
-DROP FUNCTION IF EXISTS get_interactions_for_medicine;
+DROP FUNCTION IF EXISTS get_interactions_for_medicine$$
 CREATE FUNCTION get_interactions_for_medicine(p_medicine_id INT)
     RETURNS JSON
     READS SQL DATA
@@ -387,13 +371,13 @@ BEGIN
         OR (agent_2_type = 'medicine' AND agent_2_id = p_medicine_id));
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 
 -- ============================================================
 -- get_interactions_for_vaccine returns all active interactions
 -- involving a given vaccine ID as a JSON array.
 -- ============================================================
-DROP FUNCTION IF EXISTS get_interactions_for_vaccine;
+DROP FUNCTION IF EXISTS get_interactions_for_vaccine$$
 CREATE FUNCTION get_interactions_for_vaccine(p_vaccine_id INT)
     RETURNS JSON
     READS SQL DATA
@@ -419,13 +403,13 @@ BEGIN
         OR (agent_2_type = 'vaccine' AND agent_2_id = p_vaccine_id));
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 -- ============================================================
 -- Get guardians for patient returns all parents or guardians
 -- linked to a given patient as JSON
 -- - p_patient_id is the patient's user id
 -- ============================================================
-DROP FUNCTION IF EXISTS get_guardians_for_patient;
+DROP FUNCTION IF EXISTS get_guardians_for_patient$$
 CREATE FUNCTION get_guardians_for_patient(p_patient_id INT)
     RETURNS JSON
     READS SQL DATA
@@ -441,13 +425,13 @@ BEGIN
     FROM parent_relationship
     WHERE patient_id = p_patient_id;
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 -- ============================================================
 -- Get patients for guardian returns all patients linked to
 -- a given guardian as JSON
 -- - p_parent_id is the guardian's user id
 -- ============================================================
-DROP FUNCTION IF EXISTS get_patients_for_guardian;
+DROP FUNCTION IF EXISTS get_patients_for_guardian$$
 CREATE FUNCTION get_patients_for_guardian(p_parent_id INT)
     RETURNS JSON
     READS SQL DATA
@@ -463,10 +447,10 @@ BEGIN
     FROM parent_relationship
     WHERE parent_id = p_parent_id;
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 
 
-DROP FUNCTION IF EXISTS has_diagnosis;
+DROP FUNCTION IF EXISTS has_diagnosis$$
 
 CREATE FUNCTION has_diagnosis(p_diagnosis_id INT)
     RETURNS BOOLEAN
@@ -491,9 +475,9 @@ BEGIN
     LIMIT 1;
 
     RETURN v_result;
-END;
+END$$
 
-DROP FUNCTION IF EXISTS get_patient_allergies;
+DROP FUNCTION IF EXISTS get_patient_allergies$$
 
 CREATE FUNCTION get_patient_allergies(p_patient_id INT)
     RETURNS JSON
@@ -518,14 +502,14 @@ BEGIN
       AND a.deleted_at IS NULL;
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 
 -- ============================================================
 -- Check allergy-medication conflict checks if a prescribed medicine
 -- conflicts with any of the patient's recorded allergies.
 -- Returns JSON with conflict details or empty object if no conflict.
 -- ============================================================
-DROP FUNCTION IF EXISTS check_allergy_medication_conflict;
+DROP FUNCTION IF EXISTS check_allergy_medication_conflict$$
 
 CREATE FUNCTION check_allergy_medication_conflict(p_patient_id INT, p_medicine_id INT)
     RETURNS JSON
@@ -558,12 +542,12 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_result, JSON_OBJECT('has_conflict', FALSE));
-END;
+END$$
 
 -- ============================================================
 -- Get visits for patient returns all non-deleted visits for a patient.
 -- ============================================================
-DROP FUNCTION IF EXISTS get_visits_for_patient;
+DROP FUNCTION IF EXISTS get_visits_for_patient$$
 
 CREATE FUNCTION get_visits_for_patient(p_patient_id INT)
     RETURNS JSON
@@ -589,12 +573,12 @@ BEGIN
     ORDER BY v.scheduled_at DESC;
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 
 -- ============================================================
 -- Count active visits returns the number of SCHEDULED visits.
 -- ============================================================
-DROP FUNCTION IF EXISTS count_active_visits;
+DROP FUNCTION IF EXISTS count_active_visits$$
 
 CREATE FUNCTION count_active_visits(p_patient_id INT)
     RETURNS INT
@@ -610,12 +594,12 @@ BEGIN
       AND scheduled_at >= NOW();
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- Prescription is expired returns TRUE if prescription is expired.
 -- ============================================================
-DROP FUNCTION IF EXISTS prescription_is_expired;
+DROP FUNCTION IF EXISTS prescription_is_expired$$
 
 CREATE FUNCTION prescription_is_expired(p_prescription_id INT)
     RETURNS BOOLEAN
@@ -634,12 +618,12 @@ BEGIN
     END IF;
 
     RETURN v_status = 'expired' OR v_expire_date < CURDATE();
-END;
+END$$
 
 -- ============================================================
 -- Get institution returns institution details as JSON.
 -- ============================================================
-DROP FUNCTION IF EXISTS get_institution;
+DROP FUNCTION IF EXISTS get_institution$$
 
 CREATE FUNCTION get_institution(p_institution_id INT)
     RETURNS JSON
@@ -662,13 +646,13 @@ BEGIN
     WHERE id = p_institution_id;
 
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- check_allergy_medication_conflict checks if a patient has an allergy
 -- to a medicine (by matching drug class or generic name)
 -- ============================================================
-DROP FUNCTION IF EXISTS check_allergy_medication_conflict;
+DROP FUNCTION IF EXISTS check_allergy_medication_conflict$$
 
 CREATE FUNCTION check_allergy_medication_conflict(p_patient_id INT, p_medicine_id INT)
     RETURNS JSON
@@ -701,12 +685,12 @@ BEGIN
     END IF;
 
     RETURN JSON_OBJECT('has_conflict', FALSE);
-END;
+END$$
 
 -- ============================================================
 -- get_visits_for_patient returns all visits for a patient as JSON
 -- ============================================================
-DROP FUNCTION IF EXISTS get_visits_for_patient;
+DROP FUNCTION IF EXISTS get_visits_for_patient$$
 
 CREATE FUNCTION get_visits_for_patient(p_patient_id INT)
     RETURNS JSON
@@ -733,12 +717,12 @@ BEGIN
       AND v.deleted_at IS NULL;
 
     RETURN COALESCE(v_result, JSON_ARRAY());
-END;
+END$$
 
 -- ============================================================
 -- count_active_visits returns the number of scheduled visits for a patient
 -- ============================================================
-DROP FUNCTION IF EXISTS count_active_visits;
+DROP FUNCTION IF EXISTS count_active_visits$$
 
 CREATE FUNCTION count_active_visits(p_patient_id INT)
     RETURNS INT
@@ -754,12 +738,12 @@ BEGIN
       AND scheduled_at >= NOW();
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- prescription_is_expired returns TRUE if prescription is expired
 -- ============================================================
-DROP FUNCTION IF EXISTS prescription_is_expired;
+DROP FUNCTION IF EXISTS prescription_is_expired$$
 
 CREATE FUNCTION prescription_is_expired(p_prescription_id INT)
     RETURNS BOOLEAN
@@ -777,12 +761,12 @@ BEGIN
     END IF;
 
     RETURN FALSE;
-END;
+END$$
 
 -- ============================================================
 -- get_institution returns institution details as JSON
 -- ============================================================
-DROP FUNCTION IF EXISTS get_institution;
+DROP FUNCTION IF EXISTS get_institution$$
 
 CREATE FUNCTION get_institution(p_institution_id INT)
     RETURNS JSON
@@ -803,12 +787,12 @@ BEGIN
     WHERE i.id = p_institution_id;
 
     RETURN COALESCE(v_result, JSON_OBJECT());
-END;
+END$$
 
 -- ============================================================
 -- full_name returns user's full name (firstname + lastname)
 -- ============================================================
-DROP FUNCTION IF EXISTS full_name;
+DROP FUNCTION IF EXISTS full_name$$
 
 CREATE FUNCTION full_name(p_user_id INT)
     RETURNS VARCHAR(512)
@@ -821,12 +805,12 @@ BEGIN
     WHERE id = p_user_id;
 
     RETURN v_name;
-END;
+END$$
 
 -- ============================================================
 -- get_vaccine returns vaccine details by ID
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccine;
+DROP FUNCTION IF EXISTS get_vaccine$$
 
 CREATE FUNCTION get_vaccine(p_vaccine_id INT)
     RETURNS JSON
@@ -849,12 +833,12 @@ BEGIN
         WHERE v.id = p_vaccine_id
           AND v.deleted_at IS NULL
     );
-END;
+END$$
 
 -- ============================================================
 -- get_vaccines_by_type returns all vaccines of a specific type
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccines_by_type;
+DROP FUNCTION IF EXISTS get_vaccines_by_type$$
 
 CREATE FUNCTION get_vaccines_by_type(p_type VARCHAR(50))
     RETURNS JSON
@@ -875,12 +859,12 @@ BEGIN
         WHERE v.type = p_type
           AND v.deleted_at IS NULL
     );
-END;
+END$$
 
 -- ============================================================
 -- get_vaccines_by_development returns all vaccines with a specific development status
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccines_by_development;
+DROP FUNCTION IF EXISTS get_vaccines_by_development$$
 
 CREATE FUNCTION get_vaccines_by_development(p_development VARCHAR(50))
     RETURNS JSON
@@ -900,12 +884,12 @@ BEGIN
         WHERE v.development = p_development
           AND v.deleted_at IS NULL
     );
-END;
+END$$
 
 -- ============================================================
 -- vaccine_exists checks if a vaccine exists by ID
 -- ============================================================
-DROP FUNCTION IF EXISTS vaccine_exists;
+DROP FUNCTION IF EXISTS vaccine_exists$$
 
 CREATE FUNCTION vaccine_exists(p_vaccine_id INT)
     RETURNS BOOLEAN
@@ -916,12 +900,12 @@ BEGIN
     SELECT EXISTS(SELECT 1 FROM vaccine v WHERE v.id = p_vaccine_id AND v.deleted_at IS NULL) INTO v_exists;
 
     RETURN v_exists;
-END;
+END$$
 
 -- ============================================================
 -- count_vaccines_by_type returns count of vaccines by type
 -- ============================================================
-DROP FUNCTION IF EXISTS count_vaccines_by_type;
+DROP FUNCTION IF EXISTS count_vaccines_by_type$$
 
 CREATE FUNCTION count_vaccines_by_type(p_type VARCHAR(50))
     RETURNS INT
@@ -935,12 +919,12 @@ BEGIN
       AND v.deleted_at IS NULL;
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- get_vaccine returns vaccine details by ID
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccine;
+DROP FUNCTION IF EXISTS get_vaccine$$
 
 CREATE FUNCTION get_vaccine(p_vaccine_id INT)
     RETURNS JSON
@@ -967,12 +951,12 @@ BEGIN
     WHERE id = p_vaccine_id;
 
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- get_vaccines_by_type returns all vaccines of a specific type
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccines_by_type;
+DROP FUNCTION IF EXISTS get_vaccines_by_type$$
 
 CREATE FUNCTION get_vaccines_by_type(p_type VARCHAR(50))
     RETURNS JSON
@@ -997,12 +981,12 @@ BEGIN
     WHERE type = p_type;
 
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- get_vaccines_by_development returns all vaccines with a specific development status
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccines_by_development;
+DROP FUNCTION IF EXISTS get_vaccines_by_development$$
 
 CREATE FUNCTION get_vaccines_by_development(p_development VARCHAR(50))
     RETURNS JSON
@@ -1027,12 +1011,12 @@ BEGIN
     WHERE development = p_development;
 
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- get_vaccine_by_cvx returns vaccine details by CVX code
 -- ============================================================
-DROP FUNCTION IF EXISTS get_vaccine_by_cvx;
+DROP FUNCTION IF EXISTS get_vaccine_by_cvx$$
 
 CREATE FUNCTION get_vaccine_by_cvx(p_cvx_code VARCHAR(20))
     RETURNS JSON
@@ -1055,12 +1039,12 @@ BEGIN
     WHERE cvx_code = p_cvx_code;
 
     RETURN v_result;
-END;
+END$$
 
 -- ============================================================
 -- has_vaccine checks if a vaccine exists by ID
 -- ============================================================
-DROP FUNCTION IF EXISTS has_vaccine;
+DROP FUNCTION IF EXISTS has_vaccine$$
 
 CREATE FUNCTION has_vaccine(p_vaccine_id INT)
     RETURNS INT
@@ -1073,12 +1057,12 @@ BEGIN
     WHERE id = p_vaccine_id;
 
     RETURN v_exists;
-END;
+END$$
 
 -- ============================================================
 -- count_vaccines_by_type counts vaccines by type
 -- ============================================================
-DROP FUNCTION IF EXISTS count_vaccines_by_type;
+DROP FUNCTION IF EXISTS count_vaccines_by_type$$
 
 CREATE FUNCTION count_vaccines_by_type(p_type VARCHAR(50))
     RETURNS INT
@@ -1091,12 +1075,12 @@ BEGIN
     WHERE type = p_type;
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- count_released_vaccines counts all released vaccines
 -- ============================================================
-DROP FUNCTION IF EXISTS count_released_vaccines;
+DROP FUNCTION IF EXISTS count_released_vaccines$$
 
 CREATE FUNCTION count_released_vaccines()
     RETURNS INT
@@ -1109,13 +1093,13 @@ BEGIN
     WHERE development = 'RELEASED';
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- MEDICINE Functions
 -- ============================================================
 -- has_medicine checks if a medicine exists by ID
-DROP FUNCTION IF EXISTS has_medicine;
+DROP FUNCTION IF EXISTS has_medicine$$
 
 CREATE FUNCTION has_medicine(p_medicine_id INT)
     RETURNS BOOLEAN
@@ -1126,10 +1110,10 @@ BEGIN
     SELECT EXISTS(SELECT 1 FROM medicine m WHERE m.id = p_medicine_id AND m.deleted_at IS NULL) INTO v_exists;
 
     RETURN v_exists;
-END;
+END$$
 
 -- get_medicine returns medicine details by ID
-DROP FUNCTION IF EXISTS get_medicine;
+DROP FUNCTION IF EXISTS get_medicine$$
 
 CREATE FUNCTION get_medicine(p_medicine_id INT)
     RETURNS JSON
@@ -1154,10 +1138,10 @@ BEGIN
         WHERE m.id = p_medicine_id
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
 -- get_medicines_by_class returns all medicines of a specific drug class
-DROP FUNCTION IF EXISTS get_medicines_by_class;
+DROP FUNCTION IF EXISTS get_medicines_by_class$$
 
 CREATE FUNCTION get_medicines_by_class(p_drug_class VARCHAR(50))
     RETURNS JSON
@@ -1178,10 +1162,10 @@ BEGIN
         WHERE m.drug_class = p_drug_class
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
 -- get_medicines_by_form returns all medicines of a specific form
-DROP FUNCTION IF EXISTS get_medicines_by_form;
+DROP FUNCTION IF EXISTS get_medicines_by_form$$
 
 CREATE FUNCTION get_medicines_by_form(p_form VARCHAR(50))
     RETURNS JSON
@@ -1201,10 +1185,10 @@ BEGIN
         WHERE m.form = p_form
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
 -- count_medicines_by_class counts medicines by drug class
-DROP FUNCTION IF EXISTS count_medicines_by_class;
+DROP FUNCTION IF EXISTS count_medicines_by_class$$
 
 CREATE FUNCTION count_medicines_by_class(p_drug_class VARCHAR(50))
     RETURNS INT
@@ -1218,12 +1202,12 @@ BEGIN
       AND m.deleted_at IS NULL;
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- MEDICINE Functions
 -- ============================================================
-DROP FUNCTION IF EXISTS medicine_exists;
+DROP FUNCTION IF EXISTS medicine_exists$$
 
 CREATE FUNCTION medicine_exists(p_medicine_id INT)
     RETURNS BOOLEAN
@@ -1234,9 +1218,9 @@ BEGIN
     SELECT EXISTS(SELECT 1 FROM medicine m WHERE m.id = p_medicine_id AND m.deleted_at IS NULL) INTO v_exists;
 
     RETURN v_exists;
-END;
+END$$
 
-DROP FUNCTION IF EXISTS get_medicine;
+DROP FUNCTION IF EXISTS get_medicine$$
 
 CREATE FUNCTION get_medicine(p_medicine_id INT)
     RETURNS JSON
@@ -1259,9 +1243,9 @@ BEGIN
         WHERE m.id = p_medicine_id
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
-DROP FUNCTION IF EXISTS get_medicines_by_class;
+DROP FUNCTION IF EXISTS get_medicines_by_class$$
 
 CREATE FUNCTION get_medicines_by_class(p_drug_class VARCHAR(50))
     RETURNS JSON
@@ -1281,9 +1265,9 @@ BEGIN
         WHERE m.drug_class = p_drug_class
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
-DROP FUNCTION IF EXISTS get_medicines_by_form;
+DROP FUNCTION IF EXISTS get_medicines_by_form$$
 
 CREATE FUNCTION get_medicines_by_form(p_form VARCHAR(50))
     RETURNS JSON
@@ -1303,9 +1287,9 @@ BEGIN
         WHERE m.form = p_form
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
-DROP FUNCTION IF EXISTS check_low_stock;
+DROP FUNCTION IF EXISTS check_low_stock$$
 
 CREATE FUNCTION check_low_stock(p_threshold INT)
     RETURNS INT
@@ -1319,12 +1303,12 @@ BEGIN
       AND m.deleted_at IS NULL;
 
     RETURN v_count;
-END;
+END$$
 
 -- ============================================================
 -- MEDICINE Search Function
 -- ============================================================
-DROP FUNCTION IF EXISTS search_medicine;
+DROP FUNCTION IF EXISTS search_medicine$$
 
 CREATE FUNCTION search_medicine(p_search_term VARCHAR(100))
     RETURNS JSON
@@ -1351,9 +1335,9 @@ BEGIN
         WHERE (m.generic_name LIKE v_search OR m.brand_name LIKE v_search)
           AND m.deleted_at IS NULL
     );
-END;
+END$$
 
-DROP FUNCTION IF EXISTS is_staff;
+DROP FUNCTION IF EXISTS is_staff$$
 
 CREATE FUNCTION is_staff(user_id INT)
     RETURNS BOOLEAN
@@ -1370,12 +1354,12 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_is_staff, FALSE);
-END;
+END$$
 
 -- ============================================================
 -- Search patients by name (returns JSON array)
 -- ============================================================
-DROP FUNCTION IF EXISTS search_patients;
+DROP FUNCTION IF EXISTS search_patients$$
 
 CREATE FUNCTION search_patients(p_search VARCHAR(100), p_limit INT)
     RETURNS JSON
@@ -1400,9 +1384,9 @@ BEGIN
         LIMIT p_limit),
         JSON_ARRAY()
     );
-END;
+END$$
 
-DROP FUNCTION IF EXISTS is_admin;
+DROP FUNCTION IF EXISTS is_admin$$
 
 CREATE FUNCTION is_admin(user_id INT)
     RETURNS BOOLEAN
@@ -1418,12 +1402,12 @@ BEGIN
     LIMIT 1;
 
     RETURN COALESCE(v_is_admin, FALSE);
-END;
+END$$
 
 -- ============================================================
 -- Get nearest institutions to a given location
 -- ============================================================
-DROP FUNCTION IF EXISTS get_nearest_institutions;
+DROP FUNCTION IF EXISTS get_nearest_institutions$$
 
 CREATE FUNCTION get_nearest_institutions(p_lat DECIMAL(10,6), p_lng DECIMAL(10,6), p_limit INT)
     RETURNS JSON
@@ -1464,4 +1448,7 @@ BEGIN
         ) AS nearest),
         JSON_ARRAY()
     );
-END;
+END$$
+
+
+DELIMITER ;

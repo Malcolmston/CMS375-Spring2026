@@ -1,4 +1,6 @@
-DROP TRIGGER IF EXISTS trg_log_user_insert;
+DELIMITER $$
+
+DROP TRIGGER IF EXISTS trg_log_user_insert$$
 
 CREATE TRIGGER trg_log_user_insert
 AFTER INSERT ON users
@@ -19,9 +21,9 @@ AFTER INSERT ON users
                        'role',      @insert_user_role
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_user_update;
+DROP TRIGGER IF EXISTS trg_log_user_update$$
 
 CREATE TRIGGER trg_log_user_update
 AFTER UPDATE ON users
@@ -51,9 +53,9 @@ AFTER UPDATE ON users
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_user_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_user_soft_delete$$
 
 CREATE TRIGGER trg_log_user_soft_delete
 AFTER UPDATE ON users
@@ -85,9 +87,9 @@ AFTER UPDATE ON users
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_user_recover;
+DROP TRIGGER IF EXISTS trg_log_user_recover$$
 
 CREATE TRIGGER trg_log_user_recover
 AFTER UPDATE ON users
@@ -119,9 +121,9 @@ AFTER UPDATE ON users
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_user_hard_delete;
+DROP TRIGGER IF EXISTS trg_log_user_hard_delete$$
 
 CREATE TRIGGER trg_log_user_hard_delete
 AFTER DELETE ON users
@@ -143,9 +145,9 @@ AFTER DELETE ON users
                ),
                NULL
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_role_insert;
+DROP TRIGGER IF EXISTS trg_log_role_insert$$
 
 CREATE TRIGGER trg_log_role_insert
     AFTER INSERT ON user_role
@@ -158,9 +160,9 @@ CREATE TRIGGER trg_log_role_insert
                NEW.user_id,
                JSON_OBJECT('role', NEW.role, 'assigned_at', NEW.assigned_at)
     );
-END ;
+END $$
 
-DROP TRIGGER IF EXISTS trg_log_role_delete;
+DROP TRIGGER IF EXISTS trg_log_role_delete$$
 
 CREATE TRIGGER trg_log_role_delete
     AFTER DELETE ON user_role
@@ -173,9 +175,9 @@ CREATE TRIGGER trg_log_role_delete
                OLD.user_id,
                JSON_OBJECT('role', OLD.role)
            );
-END ;
+END $$
 
-DROP TRIGGER IF EXISTS trg_log_password_change;
+DROP TRIGGER IF EXISTS trg_log_password_change$$
 
 CREATE TRIGGER trg_log_password_change
 AFTER UPDATE ON users
@@ -190,9 +192,9 @@ AFTER UPDATE ON users
                    JSON_OBJECT('changed', TRUE)
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS user_soft_delete;
+DROP TRIGGER IF EXISTS user_soft_delete$$
 
 CREATE TRIGGER user_soft_delete
 BEFORE DELETE ON users
@@ -202,9 +204,9 @@ BEFORE DELETE ON users
 
         CALL throw( 'Use hard_delete_user for permanent deletion');
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS on_remove_of_log;
+DROP TRIGGER IF EXISTS on_remove_of_log$$
 
 CREATE TRIGGER on_remove_of_log
     BEFORE DELETE ON logs
@@ -233,9 +235,9 @@ BEGIN
                  OLD.created_at,
                  NOW()
              );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS diagnosis_soft_delete;
+DROP TRIGGER IF EXISTS diagnosis_soft_delete$$
 
 CREATE TRIGGER diagnosis_soft_delete
     BEFORE DELETE ON diagnosis
@@ -244,9 +246,9 @@ BEGIN
    UPDATE diagnosis
    SET deleted_at = NOW()
    WHERE id = OLD.id AND deleted_at IS NULL;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_diagnosis_insert;
+DROP TRIGGER IF EXISTS trg_log_diagnosis_insert$$
 
 CREATE TRIGGER trg_log_diagnosis_insert
 AFTER INSERT ON diagnosis
@@ -263,9 +265,9 @@ AFTER INSERT ON diagnosis
                    'notes',     NEW.notes
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_diagnosis_update;
+DROP TRIGGER IF EXISTS trg_log_diagnosis_update$$
 
 CREATE TRIGGER trg_log_diagnosis_update
     AFTER UPDATE ON diagnosis
@@ -289,10 +291,10 @@ CREATE TRIGGER trg_log_diagnosis_update
                    )
                );
     END IF;
-END;
+END$$
 
 
-DROP TRIGGER IF EXISTS trg_log_diagnosis_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_diagnosis_soft_delete$$
 
 CREATE TRIGGER trg_log_diagnosis_soft_delete
     AFTER UPDATE ON diagnosis
@@ -318,9 +320,9 @@ CREATE TRIGGER trg_log_diagnosis_soft_delete
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_diagnosis_recover;
+DROP TRIGGER IF EXISTS trg_log_diagnosis_recover$$
 
 CREATE TRIGGER trg_log_diagnosis_recover
     AFTER UPDATE ON diagnosis
@@ -346,12 +348,12 @@ CREATE TRIGGER trg_log_diagnosis_recover
                    )
                );
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- INSTITUTION Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_institution_insert;
+DROP TRIGGER IF EXISTS trg_log_institution_insert$$
 
 CREATE TRIGGER trg_log_institution_insert
 AFTER INSERT ON institution
@@ -370,9 +372,9 @@ AFTER INSERT ON institution
                        'address', NEW.address
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_update;
+DROP TRIGGER IF EXISTS trg_log_institution_update$$
 
 CREATE TRIGGER trg_log_institution_update
 AFTER UPDATE ON institution
@@ -400,9 +402,9 @@ AFTER UPDATE ON institution
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_institution_soft_delete$$
 
 CREATE TRIGGER trg_log_institution_soft_delete
 AFTER UPDATE ON institution
@@ -426,9 +428,9 @@ AFTER UPDATE ON institution
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_recover;
+DROP TRIGGER IF EXISTS trg_log_institution_recover$$
 
 CREATE TRIGGER trg_log_institution_recover
 AFTER UPDATE ON institution
@@ -452,9 +454,9 @@ AFTER UPDATE ON institution
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS institution_soft_delete;
+DROP TRIGGER IF EXISTS institution_soft_delete$$
 
 CREATE TRIGGER institution_soft_delete
 BEFORE DELETE ON institution
@@ -463,12 +465,12 @@ BEFORE DELETE ON institution
         UPDATE institution SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_institution for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- VISIT Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_visit_insert;
+DROP TRIGGER IF EXISTS trg_log_visit_insert$$
 
 CREATE TRIGGER trg_log_visit_insert
 AFTER INSERT ON visit
@@ -488,9 +490,9 @@ AFTER INSERT ON visit
                        'reason', NEW.reason
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_visit_update;
+DROP TRIGGER IF EXISTS trg_log_visit_update$$
 
 CREATE TRIGGER trg_log_visit_update
 AFTER UPDATE ON visit
@@ -516,9 +518,9 @@ AFTER UPDATE ON visit
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_visit_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_visit_soft_delete$$
 
 CREATE TRIGGER trg_log_visit_soft_delete
 AFTER UPDATE ON visit
@@ -544,9 +546,9 @@ AFTER UPDATE ON visit
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_visit_recover;
+DROP TRIGGER IF EXISTS trg_log_visit_recover$$
 
 CREATE TRIGGER trg_log_visit_recover
 AFTER UPDATE ON visit
@@ -572,9 +574,9 @@ AFTER UPDATE ON visit
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS visit_soft_delete;
+DROP TRIGGER IF EXISTS visit_soft_delete$$
 
 CREATE TRIGGER visit_soft_delete
 BEFORE DELETE ON visit
@@ -583,12 +585,12 @@ BEFORE DELETE ON visit
         UPDATE visit SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_visit for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- ALLERGY Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_allergy_insert;
+DROP TRIGGER IF EXISTS trg_log_allergy_insert$$
 
 CREATE TRIGGER trg_log_allergy_insert
 AFTER INSERT ON allergy
@@ -605,9 +607,9 @@ AFTER INSERT ON allergy
                        'description', NEW.description
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_allergy_update;
+DROP TRIGGER IF EXISTS trg_log_allergy_update$$
 
 CREATE TRIGGER trg_log_allergy_update
 AFTER UPDATE ON allergy
@@ -631,9 +633,9 @@ AFTER UPDATE ON allergy
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_allergy_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_allergy_soft_delete$$
 
 CREATE TRIGGER trg_log_allergy_soft_delete
 AFTER UPDATE ON allergy
@@ -657,9 +659,9 @@ AFTER UPDATE ON allergy
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_allergy_recover;
+DROP TRIGGER IF EXISTS trg_log_allergy_recover$$
 
 CREATE TRIGGER trg_log_allergy_recover
 AFTER UPDATE ON allergy
@@ -683,9 +685,9 @@ AFTER UPDATE ON allergy
                    )
                );
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS allergy_soft_delete;
+DROP TRIGGER IF EXISTS allergy_soft_delete$$
 
 CREATE TRIGGER allergy_soft_delete
 BEFORE DELETE ON allergy
@@ -694,12 +696,12 @@ BEFORE DELETE ON allergy
         UPDATE allergy SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_allergy for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- PRESCRIPTION Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_prescription_insert;
+DROP TRIGGER IF EXISTS trg_log_prescription_insert$$
 
 CREATE TRIGGER trg_log_prescription_insert
 AFTER INSERT ON prescription
@@ -719,9 +721,9 @@ AFTER INSERT ON prescription
                        'notes', NEW.notes
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_prescription_update;
+DROP TRIGGER IF EXISTS trg_log_prescription_update$$
 
 CREATE TRIGGER trg_log_prescription_update
 AFTER UPDATE ON prescription
@@ -743,12 +745,12 @@ AFTER UPDATE ON prescription
                        'notes', NEW.notes
                )
            );
-END;
+END$$
 
 -- ============================================================
 -- PRESCRIPTION_ITEM Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_prescription_item_insert;
+DROP TRIGGER IF EXISTS trg_log_prescription_item_insert$$
 
 CREATE TRIGGER trg_log_prescription_item_insert
 AFTER INSERT ON prescription_item
@@ -769,12 +771,12 @@ AFTER INSERT ON prescription_item
                        'quantity_prescribed', NEW.quantity_prescribed
                )
            );
-END;
+END$$
 
 -- ============================================================
 -- MEDICINE Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_medicine_insert;
+DROP TRIGGER IF EXISTS trg_log_medicine_insert$$
 
 CREATE TRIGGER trg_log_medicine_insert
 AFTER INSERT ON medicine
@@ -793,9 +795,9 @@ AFTER INSERT ON medicine
                        'stock_quantity', NEW.stock_quantity
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_medicine_stock_update;
+DROP TRIGGER IF EXISTS trg_log_medicine_stock_update$$
 
 CREATE TRIGGER trg_log_medicine_stock_update
 AFTER UPDATE ON medicine
@@ -815,12 +817,12 @@ AFTER UPDATE ON medicine
                    )
                );
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- DOCTOR_VISIT Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_doctor_visit_insert;
+DROP TRIGGER IF EXISTS trg_log_doctor_visit_insert$$
 
 CREATE TRIGGER trg_log_doctor_visit_insert
 AFTER INSERT ON doctor_visit
@@ -838,9 +840,9 @@ AFTER INSERT ON doctor_visit
                        'diagnosis_summary', NEW.diagnosis_summary
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_doctor_visit_update;
+DROP TRIGGER IF EXISTS trg_log_doctor_visit_update$$
 
 CREATE TRIGGER trg_log_doctor_visit_update
 AFTER UPDATE ON doctor_visit
@@ -860,12 +862,12 @@ AFTER UPDATE ON doctor_visit
                        'diagnosis_summary', NEW.diagnosis_summary
                )
            );
-END;
+END$$
 
 -- ============================================================
 -- USER_ALLERGY Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_user_allergy_insert;
+DROP TRIGGER IF EXISTS trg_log_user_allergy_insert$$
 
 CREATE TRIGGER trg_log_user_allergy_insert
 AFTER INSERT ON user_allergy
@@ -884,9 +886,9 @@ AFTER INSERT ON user_allergy
                        'notes', NEW.notes
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_user_allergy_delete;
+DROP TRIGGER IF EXISTS trg_log_user_allergy_delete$$
 
 CREATE TRIGGER trg_log_user_allergy_delete
 AFTER DELETE ON user_allergy
@@ -904,12 +906,12 @@ AFTER DELETE ON user_allergy
                        'severity', OLD.severity
                )
            );
-END;
+END$$
 
 -- ============================================================
 -- PARENT_RELATIONSHIP Triggers
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_parent_relationship_insert;
+DROP TRIGGER IF EXISTS trg_log_parent_relationship_insert$$
 
 CREATE TRIGGER trg_log_parent_relationship_insert
 AFTER INSERT ON parent_relationship
@@ -926,9 +928,9 @@ AFTER INSERT ON parent_relationship
                        'relationship', NEW.relationship
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_parent_relationship_delete;
+DROP TRIGGER IF EXISTS trg_log_parent_relationship_delete$$
 
 CREATE TRIGGER trg_log_parent_relationship_delete
 AFTER DELETE ON parent_relationship
@@ -945,21 +947,21 @@ AFTER DELETE ON parent_relationship
                        'relationship', OLD.relationship
                )
            );
-END;
+END$$
 
 -- ============================================================
 -- INSTITUTION Triggers (5: INSERT, UPDATE, soft-delete, recover, BEFORE DELETE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_institution_insert;
+DROP TRIGGER IF EXISTS trg_log_institution_insert$$
 
 CREATE TRIGGER trg_log_institution_insert
 AFTER INSERT ON institution
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'institution', NEW.id, JSON_OBJECT('name', NEW.name, 'institution_type', NEW.institution_type, 'phone', NEW.phone, 'email', NEW.email, 'address', NEW.address));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_update;
+DROP TRIGGER IF EXISTS trg_log_institution_update$$
 
 CREATE TRIGGER trg_log_institution_update
 AFTER UPDATE ON institution
@@ -968,9 +970,9 @@ AFTER UPDATE ON institution
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'UPDATE', 'institution', NEW.id, JSON_OBJECT('name', OLD.name, 'institution_type', OLD.institution_type), JSON_OBJECT('name', NEW.name, 'institution_type', NEW.institution_type));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_institution_soft_delete$$
 
 CREATE TRIGGER trg_log_institution_soft_delete
 AFTER UPDATE ON institution
@@ -979,9 +981,9 @@ AFTER UPDATE ON institution
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'DELETE', 'institution', NEW.id, JSON_OBJECT('name', OLD.name, 'deleted_at', OLD.deleted_at), JSON_OBJECT('name', NEW.name, 'deleted_at', NEW.deleted_at));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_recover;
+DROP TRIGGER IF EXISTS trg_log_institution_recover$$
 
 CREATE TRIGGER trg_log_institution_recover
 AFTER UPDATE ON institution
@@ -990,9 +992,9 @@ AFTER UPDATE ON institution
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'RECOVER', 'institution', NEW.id, JSON_OBJECT('name', OLD.name, 'deleted_at', OLD.deleted_at), JSON_OBJECT('name', NEW.name, 'deleted_at', NEW.deleted_at));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS institution_soft_delete;
+DROP TRIGGER IF EXISTS institution_soft_delete$$
 
 CREATE TRIGGER institution_soft_delete
 BEFORE DELETE ON institution
@@ -1001,21 +1003,21 @@ BEFORE DELETE ON institution
         UPDATE institution SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_institution for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- VISIT Triggers (5: INSERT, UPDATE, soft-delete, recover, BEFORE DELETE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_visit_insert;
+DROP TRIGGER IF EXISTS trg_log_visit_insert$$
 
 CREATE TRIGGER trg_log_visit_insert
 AFTER INSERT ON visit
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'visit', NEW.id, JSON_OBJECT('patient_id', NEW.patient_id, 'institution_id', NEW.institution_id, 'visit_type', NEW.visit_type, 'scheduled_at', NEW.scheduled_at, 'status', NEW.status));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_visit_update;
+DROP TRIGGER IF EXISTS trg_log_visit_update$$
 
 CREATE TRIGGER trg_log_visit_update
 AFTER UPDATE ON visit
@@ -1024,9 +1026,9 @@ AFTER UPDATE ON visit
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'UPDATE', 'visit', NEW.id, JSON_OBJECT('status', OLD.status), JSON_OBJECT('status', NEW.status));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_visit_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_visit_soft_delete$$
 
 CREATE TRIGGER trg_log_visit_soft_delete
 AFTER UPDATE ON visit
@@ -1035,9 +1037,9 @@ AFTER UPDATE ON visit
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'DELETE', 'visit', NEW.id, JSON_OBJECT('status', OLD.status, 'deleted_at', OLD.deleted_at), JSON_OBJECT('status', NEW.status, 'deleted_at', NEW.deleted_at));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_visit_recover;
+DROP TRIGGER IF EXISTS trg_log_visit_recover$$
 
 CREATE TRIGGER trg_log_visit_recover
 AFTER UPDATE ON visit
@@ -1046,9 +1048,9 @@ AFTER UPDATE ON visit
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'RECOVER', 'visit', NEW.id, JSON_OBJECT('status', OLD.status, 'deleted_at', OLD.deleted_at), JSON_OBJECT('status', NEW.status, 'deleted_at', NEW.deleted_at));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS visit_soft_delete;
+DROP TRIGGER IF EXISTS visit_soft_delete$$
 
 CREATE TRIGGER visit_soft_delete
 BEFORE DELETE ON visit
@@ -1057,21 +1059,21 @@ BEFORE DELETE ON visit
         UPDATE visit SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_visit for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- ALLERGY Triggers (5: INSERT, UPDATE, soft-delete, recover, BEFORE DELETE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_allergy_insert;
+DROP TRIGGER IF EXISTS trg_log_allergy_insert$$
 
 CREATE TRIGGER trg_log_allergy_insert
 AFTER INSERT ON allergy
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'allergy', NEW.id, JSON_OBJECT('allergy_name', NEW.allergy_name, 'allergy_type', NEW.allergy_type, 'description', NEW.description));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_allergy_update;
+DROP TRIGGER IF EXISTS trg_log_allergy_update$$
 
 CREATE TRIGGER trg_log_allergy_update
 AFTER UPDATE ON allergy
@@ -1080,9 +1082,9 @@ AFTER UPDATE ON allergy
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'UPDATE', 'allergy', NEW.id, JSON_OBJECT('allergy_name', OLD.allergy_name), JSON_OBJECT('allergy_name', NEW.allergy_name));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_allergy_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_allergy_soft_delete$$
 
 CREATE TRIGGER trg_log_allergy_soft_delete
 AFTER UPDATE ON allergy
@@ -1091,9 +1093,9 @@ AFTER UPDATE ON allergy
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'DELETE', 'allergy', NEW.id, JSON_OBJECT('allergy_name', OLD.allergy_name, 'deleted_at', OLD.deleted_at), JSON_OBJECT('allergy_name', NEW.allergy_name, 'deleted_at', NEW.deleted_at));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_allergy_recover;
+DROP TRIGGER IF EXISTS trg_log_allergy_recover$$
 
 CREATE TRIGGER trg_log_allergy_recover
 AFTER UPDATE ON allergy
@@ -1102,9 +1104,9 @@ AFTER UPDATE ON allergy
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'RECOVER', 'allergy', NEW.id, JSON_OBJECT('allergy_name', OLD.allergy_name, 'deleted_at', OLD.deleted_at), JSON_OBJECT('allergy_name', NEW.allergy_name, 'deleted_at', NEW.deleted_at));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS allergy_soft_delete;
+DROP TRIGGER IF EXISTS allergy_soft_delete$$
 
 CREATE TRIGGER allergy_soft_delete
 BEFORE DELETE ON allergy
@@ -1113,54 +1115,54 @@ BEFORE DELETE ON allergy
         UPDATE allergy SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_allergy for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- PRESCRIPTION Triggers (INSERT, UPDATE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_prescription_insert;
+DROP TRIGGER IF EXISTS trg_log_prescription_insert$$
 
 CREATE TRIGGER trg_log_prescription_insert
 AFTER INSERT ON prescription
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'prescription', NEW.id, JSON_OBJECT('patient_id', NEW.patient_id, 'doctor_id', NEW.doctor_id, 'status', NEW.status));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_prescription_update;
+DROP TRIGGER IF EXISTS trg_log_prescription_update$$
 
 CREATE TRIGGER trg_log_prescription_update
 AFTER UPDATE ON prescription
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
     VALUES (NULL, 'UPDATE', 'prescription', NEW.id, JSON_OBJECT('status', OLD.status), JSON_OBJECT('status', NEW.status));
-END;
+END$$
 
 -- ============================================================
 -- PRESCRIPTION_ITEM Triggers (INSERT)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_prescription_item_insert;
+DROP TRIGGER IF EXISTS trg_log_prescription_item_insert$$
 
 CREATE TRIGGER trg_log_prescription_item_insert
 AFTER INSERT ON prescription_item
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'prescription_item', NEW.id, JSON_OBJECT('prescription_id', NEW.prescription_id, 'medicine_id', NEW.medicine_id, 'dosage', NEW.dosage));
-END;
+END$$
 
 -- ============================================================
 -- MEDICINE Triggers (INSERT, stock update)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_medicine_insert;
+DROP TRIGGER IF EXISTS trg_log_medicine_insert$$
 
 CREATE TRIGGER trg_log_medicine_insert
 AFTER INSERT ON medicine
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'medicine', NEW.id, JSON_OBJECT('generic_name', NEW.generic_name, 'brand_name', NEW.brand_name, 'stock_quantity', NEW.stock_quantity));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_medicine_stock_update;
+DROP TRIGGER IF EXISTS trg_log_medicine_stock_update$$
 
 CREATE TRIGGER trg_log_medicine_stock_update
 AFTER UPDATE ON medicine
@@ -1169,9 +1171,9 @@ AFTER UPDATE ON medicine
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'UPDATE', 'medicine', NEW.id, JSON_OBJECT('stock_quantity', OLD.stock_quantity), JSON_OBJECT('stock_quantity', NEW.stock_quantity));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS medicine_before_delete;
+DROP TRIGGER IF EXISTS medicine_before_delete$$
 
 CREATE TRIGGER medicine_before_delete
 BEFORE DELETE ON medicine
@@ -1180,84 +1182,84 @@ FOR EACH ROW BEGIN
         UPDATE medicine SET deleted_at = NOW() WHERE id = OLD.id AND deleted_at IS NULL;
         CALL throw('Use hard_delete_medicine for permanent deletion');
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- DOCTOR_VISIT Triggers (INSERT, UPDATE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_doctor_visit_insert;
+DROP TRIGGER IF EXISTS trg_log_doctor_visit_insert$$
 
 CREATE TRIGGER trg_log_doctor_visit_insert
 AFTER INSERT ON doctor_visit
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'doctor_visit', NEW.id, JSON_OBJECT('visit_id', NEW.visit_id, 'doctor_id', NEW.doctor_id));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_doctor_visit_update;
+DROP TRIGGER IF EXISTS trg_log_doctor_visit_update$$
 
 CREATE TRIGGER trg_log_doctor_visit_update
 AFTER UPDATE ON doctor_visit
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
     VALUES (NULL, 'UPDATE', 'doctor_visit', NEW.id, JSON_OBJECT('doctor_notes', OLD.doctor_notes), JSON_OBJECT('doctor_notes', NEW.doctor_notes));
-END;
+END$$
 
 -- ============================================================
 -- USER_ALLERGY Triggers (INSERT, DELETE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_user_allergy_insert;
+DROP TRIGGER IF EXISTS trg_log_user_allergy_insert$$
 
 CREATE TRIGGER trg_log_user_allergy_insert
 AFTER INSERT ON user_allergy
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'user_allergy', NEW.id, JSON_OBJECT('user_id', NEW.user_id, 'allergy_id', NEW.allergy_id, 'severity', NEW.severity));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_user_allergy_delete;
+DROP TRIGGER IF EXISTS trg_log_user_allergy_delete$$
 
 CREATE TRIGGER trg_log_user_allergy_delete
 AFTER DELETE ON user_allergy
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, old_data)
     VALUES (NULL, 'DELETE', 'user_allergy', OLD.id, JSON_OBJECT('user_id', OLD.user_id, 'allergy_id', OLD.allergy_id));
-END;
+END$$
 
 -- ============================================================
 -- PARENT_RELATIONSHIP Triggers (INSERT, DELETE)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_parent_relationship_insert;
+DROP TRIGGER IF EXISTS trg_log_parent_relationship_insert$$
 
 CREATE TRIGGER trg_log_parent_relationship_insert
 AFTER INSERT ON parent_relationship
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'parent_relationship', NEW.parent_relationship_id, JSON_OBJECT('parent_id', NEW.parent_id, 'patient_id', NEW.patient_id, 'relationship', NEW.relationship));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_parent_relationship_delete;
+DROP TRIGGER IF EXISTS trg_log_parent_relationship_delete$$
 
 CREATE TRIGGER trg_log_parent_relationship_delete
 AFTER DELETE ON parent_relationship
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, old_data)
     VALUES (NULL, 'DELETE', 'parent_relationship', OLD.parent_relationship_id, JSON_OBJECT('parent_id', OLD.parent_id, 'patient_id', OLD.patient_id));
-END;
+END$$
 
 -- ============================================================
 -- VACCINE Triggers (INSERT, UPDATE, DELETE, RECOVER)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_vaccine_insert;
+DROP TRIGGER IF EXISTS trg_log_vaccine_insert$$
 
 CREATE TRIGGER trg_log_vaccine_insert
 AFTER INSERT ON vaccine
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'vaccine', NEW.id, JSON_OBJECT('name', NEW.name, 'cvx_code', NEW.cvx_code, 'type', NEW.type, 'development', NEW.development));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_vaccine_update;
+DROP TRIGGER IF EXISTS trg_log_vaccine_update$$
 
 CREATE TRIGGER trg_log_vaccine_update
 AFTER UPDATE ON vaccine
@@ -1266,30 +1268,30 @@ AFTER UPDATE ON vaccine
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NULL, 'UPDATE', 'vaccine', NEW.id, JSON_OBJECT('name', OLD.name, 'cvx_code', OLD.cvx_code), JSON_OBJECT('name', NEW.name, 'cvx_code', NEW.cvx_code));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_vaccine_delete;
+DROP TRIGGER IF EXISTS trg_log_vaccine_delete$$
 
 CREATE TRIGGER trg_log_vaccine_delete
 AFTER DELETE ON vaccine
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, old_data)
     VALUES (NULL, 'HARD_DELETE', 'vaccine', OLD.id, JSON_OBJECT('name', OLD.name, 'cvx_code', OLD.cvx_code));
-END;
+END$$
 
 -- ============================================================
 -- VACCINE Triggers (INSERT, UPDATE, DELETE, SOFT_DELETE, RECOVER)
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_vaccine_insert;
+DROP TRIGGER IF EXISTS trg_log_vaccine_insert$$
 
 CREATE TRIGGER trg_log_vaccine_insert
 AFTER INSERT ON vaccine
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NULL, 'CREATE', 'vaccine', NEW.id, JSON_OBJECT('name', NEW.name, 'cvx_code', NEW.cvx_code, 'type', NEW.type));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_vaccine_update;
+DROP TRIGGER IF EXISTS trg_log_vaccine_update$$
 
 CREATE TRIGGER trg_log_vaccine_update
 AFTER UPDATE ON vaccine
@@ -1300,18 +1302,18 @@ AFTER UPDATE ON vaccine
             JSON_OBJECT('name', OLD.name, 'cvx_code', OLD.cvx_code, 'type', OLD.type, 'status', OLD.status),
             JSON_OBJECT('name', NEW.name, 'cvx_code', NEW.cvx_code, 'type', NEW.type, 'status', NEW.status));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_vaccine_delete;
+DROP TRIGGER IF EXISTS trg_log_vaccine_delete$$
 
 CREATE TRIGGER trg_log_vaccine_delete
 AFTER DELETE ON vaccine
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, old_data)
     VALUES (NULL, 'HARD_DELETE', 'vaccine', OLD.id, JSON_OBJECT('name', OLD.name, 'cvx_code', OLD.cvx_code));
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_vaccine_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_vaccine_soft_delete$$
 
 CREATE TRIGGER trg_log_vaccine_soft_delete
 AFTER UPDATE ON vaccine
@@ -1320,9 +1322,9 @@ AFTER UPDATE ON vaccine
         INSERT INTO logs (user_id, action, table_name, record_id, old_data)
         VALUES (NULL, 'DELETE', 'vaccine', NEW.id, JSON_OBJECT('name', OLD.name, 'cvx_code', OLD.cvx_code));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_vaccine_recover;
+DROP TRIGGER IF EXISTS trg_log_vaccine_recover$$
 
 CREATE TRIGGER trg_log_vaccine_recover
 AFTER UPDATE ON vaccine
@@ -1331,9 +1333,9 @@ AFTER UPDATE ON vaccine
         INSERT INTO logs (user_id, action, table_name, record_id, new_data)
         VALUES (NULL, 'RECOVER', 'vaccine', NEW.id, JSON_OBJECT('name', NEW.name, 'cvx_code', NEW.cvx_code));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS check_staff_role_trigger;
+DROP TRIGGER IF EXISTS check_staff_role_trigger$$
 
 CREATE TRIGGER check_staff_role_trigger
     BEFORE INSERT ON institution_user
@@ -1343,15 +1345,15 @@ BEGIN
     IF NOT is_staff(NEW.user_id) AND NOT is_admin(NEW.user_id) THEN
         CALL throw('User must have a staff or admin role to be added to an institution');
     END IF;
-END;
+END$$
 
---- ============================================================
---- DRUG_INTERACTION Triggers
---- ============================================================
-DROP TRIGGER IF EXISTS trg_log_medicine_interaction_insert;
-DROP TRIGGER IF EXISTS trg_log_medicine_interaction_update;
-DROP TRIGGER IF EXISTS trg_log_medicine_interaction_delete;
-DROP TRIGGER IF EXISTS trg_log_drug_interaction_insert;
+--  ============================================================
+--  DRUG_INTERACTION Triggers
+--  ============================================================
+DROP TRIGGER IF EXISTS trg_log_medicine_interaction_insert$$
+DROP TRIGGER IF EXISTS trg_log_medicine_interaction_update$$
+DROP TRIGGER IF EXISTS trg_log_medicine_interaction_delete$$
+DROP TRIGGER IF EXISTS trg_log_drug_interaction_insert$$
 
 CREATE TRIGGER trg_log_drug_interaction_insert
 AFTER INSERT ON drug_interaction
@@ -1371,9 +1373,9 @@ AFTER INSERT ON drug_interaction
                    'description',  NEW.description
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_drug_interaction_update;
+DROP TRIGGER IF EXISTS trg_log_drug_interaction_update$$
 
 CREATE TRIGGER trg_log_drug_interaction_update
 AFTER UPDATE ON drug_interaction
@@ -1387,9 +1389,9 @@ AFTER UPDATE ON drug_interaction
                JSON_OBJECT('severity', OLD.severity, 'description', OLD.description),
                JSON_OBJECT('severity', NEW.severity, 'description', NEW.description)
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_drug_interaction_delete;
+DROP TRIGGER IF EXISTS trg_log_drug_interaction_delete$$
 
 CREATE TRIGGER trg_log_drug_interaction_delete
 AFTER DELETE ON drug_interaction
@@ -1408,12 +1410,12 @@ AFTER DELETE ON drug_interaction
                    'severity',     OLD.severity
                )
            );
-END;
+END$$
 
---- ============================================================
---- INSTITUTION_USER Triggers
---- ============================================================
-DROP TRIGGER IF EXISTS trg_log_institution_user_insert;
+--  ============================================================
+--  INSTITUTION_USER Triggers
+--  ============================================================
+DROP TRIGGER IF EXISTS trg_log_institution_user_insert$$
 
 CREATE TRIGGER trg_log_institution_user_insert
 AFTER INSERT ON institution_user
@@ -1430,9 +1432,9 @@ AFTER INSERT ON institution_user
                        'role', NEW.role
                )
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_user_update;
+DROP TRIGGER IF EXISTS trg_log_institution_user_update$$
 
 CREATE TRIGGER trg_log_institution_user_update
 AFTER UPDATE ON institution_user
@@ -1446,9 +1448,9 @@ AFTER UPDATE ON institution_user
                JSON_OBJECT('institution_id', OLD.institution_id, 'role', OLD.role),
                JSON_OBJECT('institution_id', NEW.institution_id, 'role', NEW.role)
            );
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_user_soft_delete;
+DROP TRIGGER IF EXISTS trg_log_institution_user_soft_delete$$
 
 CREATE TRIGGER trg_log_institution_user_soft_delete
 AFTER UPDATE ON institution_user
@@ -1457,9 +1459,9 @@ AFTER UPDATE ON institution_user
         INSERT INTO logs (user_id, action, table_name, record_id, old_data)
         VALUES (NULL, 'DELETE', 'institution_user', NEW.id, JSON_OBJECT('institution_id', OLD.institution_id, 'user_id', OLD.user_id, 'role', OLD.role));
     END IF;
-END;
+END$$
 
-DROP TRIGGER IF EXISTS trg_log_institution_user_recover;
+DROP TRIGGER IF EXISTS trg_log_institution_user_recover$$
 
 CREATE TRIGGER trg_log_institution_user_recover
 AFTER UPDATE ON institution_user
@@ -1468,12 +1470,12 @@ AFTER UPDATE ON institution_user
         INSERT INTO logs (user_id, action, table_name, record_id, new_data)
         VALUES (NULL, 'RECOVER', 'institution_user', NEW.id, JSON_OBJECT('institution_id', NEW.institution_id, 'user_id', NEW.user_id, 'role', NEW.role));
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- Log password change
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_password_change;
+DROP TRIGGER IF EXISTS trg_log_password_change$$
 
 CREATE TRIGGER trg_log_password_change
 AFTER UPDATE ON users
@@ -1482,24 +1484,24 @@ AFTER UPDATE ON users
         INSERT INTO logs (user_id, action, table_name, record_id, old_data, new_data)
         VALUES (NEW.id, 'UPDATE', 'users', NEW.id, JSON_OBJECT('password', 'CHANGED'), JSON_OBJECT('password', 'CHANGED'));
     END IF;
-END;
+END$$
 
 -- ============================================================
 -- Log password reset token created
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_password_reset_token_create;
+DROP TRIGGER IF EXISTS trg_log_password_reset_token_create$$
 
 CREATE TRIGGER trg_log_password_reset_token_create
 AFTER INSERT ON password_reset_tokens
     FOR EACH ROW BEGIN
     INSERT INTO logs (user_id, action, table_name, record_id, new_data)
     VALUES (NEW.user_id, 'CREATE', 'password_reset_tokens', NEW.id, JSON_OBJECT('token', NEW.token, 'expires_at', NEW.expires_at));
-END;
+END$$
 
 -- ============================================================
 -- Log password reset token used
 -- ============================================================
-DROP TRIGGER IF EXISTS trg_log_password_reset_token_use;
+DROP TRIGGER IF EXISTS trg_log_password_reset_token_use$$
 
 CREATE TRIGGER trg_log_password_reset_token_use
 AFTER UPDATE ON password_reset_tokens
@@ -1508,10 +1510,10 @@ AFTER UPDATE ON password_reset_tokens
         INSERT INTO logs (user_id, action, table_name, record_id, new_data)
         VALUES (NEW.user_id, 'USE', 'password_reset_tokens', NEW.id, JSON_OBJECT('used_at', NEW.used_at));
     END IF;
-END;
+END$$
 
 -- Trigger to populate location from address using procedure
-DROP TRIGGER IF EXISTS trg_institution_location;
+DROP TRIGGER IF EXISTS trg_institution_location$$
 
 
 CREATE TRIGGER trg_institution_location
@@ -1523,4 +1525,7 @@ BEGIN
     DECLARE loc_y DOUBLE;
     CALL generate_point(NEW.address, p_point, loc_x, loc_y);
     SET NEW.location = p_point;
-END;
+END$$
+
+
+DELIMITER ;

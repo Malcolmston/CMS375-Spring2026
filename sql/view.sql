@@ -699,9 +699,9 @@ JOIN users u ON u.id = iu.user_id
 WHERE iu.deleted_at IS NULL
   AND i.deleted_at IS NULL;
 
---- ============================================================
---- Employee Views for Admin
---- ============================================================
+--  ============================================================
+--  Employee Views for Admin
+--  ============================================================
 
 -- View: view_institution_staff - all staff members at an institution (excluding patients)
 CREATE OR REPLACE VIEW view_institution_staff AS

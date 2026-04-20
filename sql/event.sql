@@ -1,4 +1,6 @@
-DROP EVENT IF EXISTS clean_log_month;
+DELIMITER $$
+
+DROP EVENT IF EXISTS clean_log_month$$
 
 CREATE EVENT clean_log_month
 ON SCHEDULE EVERY 1 MONTH
@@ -7,9 +9,9 @@ BEGIN
     DELETE FROM logs
     WHERE created_at < DATE_SUB(NOW(), INTERVAL 1 MONTH)
       AND severity <= 2;
-END;
+END$$
 
-DROP EVENT IF EXISTS expire_prescriptions_daily;
+DROP EVENT IF EXISTS expire_prescriptions_daily$$
 
 CREATE EVENT expire_prescriptions_daily
 ON SCHEDULE EVERY 1 DAY
@@ -19,9 +21,9 @@ BEGIN
     SET status = 'expired'
     WHERE expire_date < CURDATE()
       AND status IN ('active', 'partially filled');
-END;
+END$$
 
-DROP EVENT IF EXISTS cancel_no_show_visits;
+DROP EVENT IF EXISTS cancel_no_show_visits$$
 
 CREATE EVENT cancel_no_show_visits
 ON SCHEDULE EVERY 2 HOUR
@@ -31,9 +33,9 @@ BEGIN
     SET status = 'cancelled'
     WHERE scheduled_at < DATE_SUB(NOW(), INTERVAL 30 MINUTE)
       AND status IN ('SCHEDULED', 'NO_SHOW');
-END;
+END$$
 
-DROP EVENT IF EXISTS remove_adult_guardianship;
+DROP EVENT IF EXISTS remove_adult_guardianship$$
 
 CREATE EVENT remove_adult_guardianship
 ON SCHEDULE EVERY 1 DAY
@@ -43,9 +45,9 @@ BEGIN
     JOIN users u ON u.id = pr.patient_id
     WHERE u.age >= 21
       AND pr.deleted_at IS NULL;
-END;
+END$$
 
-DROP EVENT IF EXISTS alert_low_stock;
+DROP EVENT IF EXISTS alert_low_stock$$
 
 CREATE EVENT alert_low_stock
 ON SCHEDULE EVERY 1 DAY
@@ -82,12 +84,12 @@ BEGIN
     FROM medicine
     WHERE stock_quantity <= 20
       AND controlled_substance = TRUE;
-END;
+END$$
 
 -- ============================================================
 -- Clean expired password reset tokens
 -- ============================================================
-DROP EVENT IF EXISTS clean_expired_password_tokens;
+DROP EVENT IF EXISTS clean_expired_password_tokens$$
 
 CREATE EVENT clean_expired_password_tokens
 ON SCHEDULE EVERY 1 HOUR
@@ -95,4 +97,7 @@ DO
 BEGIN
     DELETE FROM password_reset_tokens
     WHERE expires_at < NOW();
-END;
+END$$
+
+
+DELIMITER ;
