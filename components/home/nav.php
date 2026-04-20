@@ -8,7 +8,9 @@
 
             <!-- Desktop Nav Items -->
             <div class="hidden md:flex items-center gap-1">
-                <div class="nav-item relative px-4 py-2 text-slate-700 font-medium text-sm cursor-pointer hover:text-slate-900 rounded-lg transition-all duration-200">Home</div>
+                <div class="nav-item relative px-4 py-2 text-slate-700 font-medium text-sm cursor-pointer hover:text-slate-900 rounded-lg transition-all duration-200">
+                    <a href="/">Home</a>
+                </div>
                 <?php include __DIR__ . '/about.html'; ?>
                 <?php include __DIR__ . '/service.html'; ?>
                 <?php include __DIR__ . '/more.html'; ?>
