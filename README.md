@@ -7,14 +7,21 @@
 
 ### How to run the project:
 
-1. Clone the repository
-
-Option 1 (php composer):
-`git clone https://github.com/Malcolm-D/Med-Health-Application.git`:
+**Option 1 (php composer):**
+1. Clone the repository: `git clone https://github.com/Malcolm-D/Med-Health-Application.git`
 2. Run `composer install` to install dependencies
-3. Create a database and update the .env file with the database credentials
-4. 
-5. Run 
+3. Create a `.env` file in the project root with your database credentials (see the basic `.env` example below)
+4. Import the SQL files into your database in this order:
+    1. `sql/database.sql`
+    2. `sql/table.sql`
+    3. `sql/trigger.sql`
+    4. `sql/function.sql`
+    5. `sql/view.sql`
+    6. `sql/procedure.sql`
+    7. `sql/event.sql`
+5. Apply the seed data files from `sql/data/`:
+    - `allergy.sql`, `institution.sql`, `interactions.sql`, `medicine.sql`, `vaccine.sql`, `visit.sql`
+6. (Optional) Generate a self-signed certificate for HTTPS:
 ```bash
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
     -keyout /etc/apache2/ssl/server.key \
@@ -22,31 +29,33 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
     -subj "/C=US/ST=State/L=City/O=Organization/OU=Department/CN=localhost" \
     -addext "basicConstraints=CA:FALSE" \
     -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
-```  
-to generate a self-signed certificate
+```
 
-
-Option 2 (php with docker):
+**Option 2 (php with docker):**
+1. Clone the repository: `git clone https://github.com/Malcolm-D/Med-Health-Application.git`
 2. Run `docker-compose up -d` or `docker compose up -d` to start the development server
 3. Open `http://localhost:8080` or `https://localhost:8443` in your browser
-
-Option 3 (php with xampp):
-2. Open `http://localhost/Med-Health-Application/` in your browser
-3. Create a database and update the .env file with the database credentials
-4. Run `php composer install` to install dependencies
-
+4. Run `docker exec -it spring2026-web php /var/www/html/basic.php` to run the testing users php file
 > Note: if in docker run
 > `docker exec -it <container_name> sh -c "mysql -u user -pPASSWORD db < /path/to/file.sql"`
 
-6. next add all sql files to the database
-    1. database.sql
-    2. tables.sql
-    3. trigger.sql
-    4. function.sql
-    5. view.sql
-    6. procedure.sql
-    7. event.sql
-7. then apply all files in data dir
+**Option 3 (php with xampp):**
+1. Clone the repository: `git clone https://github.com/Malcolm-D/Med-Health-Application.git`
+2. Place the project folder inside your XAMPP `htdocs` directory
+3. Start Apache and MySQL from the XAMPP control panel
+4. Create a database in phpMyAdmin (or via CLI) and create a `.env` file in the project root with your credentials (see the basic `.env` example below)
+5. Run `composer install` in the project root to install dependencies
+6. Import the SQL files into your database in this order:
+    1. `sql/database.sql`
+    2. `sql/table.sql`
+    3. `sql/trigger.sql`
+    4. `sql/function.sql`
+    5. `sql/view.sql`
+    6. `sql/procedure.sql`
+    7. `sql/event.sql`
+7. Apply the seed data files from `sql/data/`:
+    - `allergy.sql`, `institution.sql`, `interactions.sql`, `medicine.sql`, `vaccine.sql`, `visit.sql`
+8. Open `http://localhost/Med-Health-Application/` in your browser
 
 > users using ** docker compose ** with gain accsess to the mailpit server at `http://localhost:8025`
 
