@@ -10,4 +10,6 @@ COPY CMakeLists.txt point.h point.c udf.c main.c ./
 RUN cmake . -B /build -DCMAKE_BUILD_TYPE=Release && \
     cmake --build /build --target addr_to_point
 
+RUN mkdir -p /mysql-plugins
+
 CMD ["cp", "/build/addr_to_point.so", "/mysql-plugins/addr_to_point.so"]
