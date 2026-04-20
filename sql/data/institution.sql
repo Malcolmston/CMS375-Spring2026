@@ -1,6 +1,6 @@
 -- Institution data
 ALTER TABLE institution AUTO_INCREMENT = 1;
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Orthopedic Practice', 'CLINIC', '555-5436', 'info0@orthopedicpractice.org', '1960 Oak Boulevard, Corpus Christi, PA 25517'),
 ('County Health Center', 'OTHER', '555-8313', 'info1@countyhealthcenter.org', '1034 Second Street, Honolulu, IN 40366'),
 ('Specialty Practice', 'CLINIC', '555-3651', 'info2@specialtypractice.org', '7112 Cedar Drive, Washington, WI 95772'),
@@ -1001,7 +1001,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Target Pharmacy', 'PHARMACY', '555-4382', 'info997@targetpharmacy.org', '4990 First Street, Milwaukee, CO 65171'),
 ('Providence Health System', 'HOSPITAL', '555-9492', 'info998@providencehealthsystem.org', '4086 Pine Avenue, Boston, GA 82362'),
 ('Good Neighbor Pharmacy', 'PHARMACY', '555-4055', 'info999@goodneighborpharmacy.org', '3142 Second Drive, Louisville, KS 28126');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Albertsons Pharmacy', 'PHARMACY', '555-4864', 'info1000@albertsonspharmacy.org', '9582 Elm Street, St. Louis, AR 52725'),
 ('Community Health Center', 'OTHER', '555-7085', 'info1001@communityhealthcenter.org', '7596 Elm Drive, Charlotte, KY 87990'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-9280', 'info1002@nextcareurgentcare.org', '9602 Cedar Street, Minneapolis, AL 92891'),
@@ -2002,7 +2002,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('University Hospital', 'HOSPITAL', '555-3379', 'info1997@universityhospital.org', '8314 Elm Avenue, Wichita, DE 26970'),
 ('Target Pharmacy', 'PHARMACY', '555-8138', 'info1998@targetpharmacy.org', '9256 Cedar Street, Tucson, NC 77130'),
 ('Methodist Medical Center', 'HOSPITAL', '555-9818', 'info1999@methodistmedicalcenter.org', '415 Maple Street, Boston, DE 49641');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Good Neighbor Pharmacy', 'PHARMACY', '555-2401', 'info2000@goodneighborpharmacy.org', '8466 Main Avenue, Tucson, SD 91969'),
 ('Walmart Pharmacy', 'PHARMACY', '555-1754', 'info2001@walmartpharmacy.org', '307 Cedar Boulevard, Albuquerque, DE 88753'),
 ('Costco Pharmacy', 'PHARMACY', '555-3060', 'info2002@costcopharmacy.org', '8482 Pine Drive, Riverside, OH 76727'),
@@ -3003,7 +3003,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Specialty Medical Center', 'HOSPITAL', '555-6136', 'info2997@specialtymedicalcenter.org', '2410 Pine Street, Bakersfield, ND 29973'),
 ('Publix Pharmacy', 'PHARMACY', '555-7989', 'info2998@publixpharmacy.org', '6530 Maple Drive, Indianapolis, NE 47629'),
 ('Methodist Hospital', 'HOSPITAL', '555-2215', 'info2999@methodisthospital.org', '8503 First Boulevard, Los Angeles, WY 18105');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('City Health Center', 'OTHER', '555-8638', 'info3000@cityhealthcenter.org', '3742 Oak Street, Fresno, KS 36520'),
 ('St. Mary Medical Center', 'HOSPITAL', '555-2556', 'info3001@st.marymedicalcenter.org', '1307 Maple Boulevard, Denver, AZ 27214'),
 ('LabCorp Laboratories', 'LAB', '555-8798', 'info3002@labcorplaboratories.org', '866 Maple Boulevard, Riverside, NJ 73647'),
@@ -4004,7 +4004,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Regional Health System', 'HOSPITAL', '555-5473', 'info3997@regionalhealthsystem.org', '918 First Boulevard, Sacramento, AL 86965'),
 ('City Health Center', 'OTHER', '555-5925', 'info3998@cityhealthcenter.org', '1034 Main Boulevard, Philadelphia, FL 18860'),
 ('University Medical Center', 'HOSPITAL', '555-2039', 'info3999@universitymedicalcenter.org', '1427 Maple Drive, Fort Worth, AL 83211');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('General Hospital', 'HOSPITAL', '555-4515', 'info4000@generalhospital.org', '6133 First Avenue, Baltimore, CT 80142'),
 ('County Health Center', 'OTHER', '555-3373', 'info4001@countyhealthcenter.org', '6376 Main Avenue, Seattle, MT 48822'),
 ('County Health Center', 'OTHER', '555-2992', 'info4002@countyhealthcenter.org', '4723 Cedar Avenue, Charlotte, PA 52144'),
@@ -5005,7 +5005,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('City Health Center', 'OTHER', '555-3021', 'info4997@cityhealthcenter.org', '9631 Maple Boulevard, Columbus, NJ 76369'),
 ('H-E-B Pharmacy', 'PHARMACY', '555-6517', 'info4998@h-e-bpharmacy.org', '5042 First Boulevard, Fort Worth, WY 76179'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-8815', 'info4999@medexpressurgentcare.org', '1251 Pine Boulevard, Baltimore, NV 56604');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('CareNow Urgent Care', 'URGENT_CARE', '555-1560', 'info5000@carenowurgentcare.org', '9915 Oak Boulevard, Anaheim, NH 56781'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-6032', 'info5001@medexpressurgentcare.org', '6899 Pine Boulevard, San Francisco, MO 34870'),
 ('Memorial Regional Medical Center', 'HOSPITAL', '555-1655', 'info5002@memorialregionalmedicalcenter.org', '2242 Second Street, Miami, PA 14978'),
@@ -6006,7 +6006,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('General Medical Center', 'HOSPITAL', '555-6585', 'info5997@generalmedicalcenter.org', '8408 Elm Drive, Atlanta, RI 94493'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-1036', 'info5998@nextcareurgentcare.org', '8423 Pine Avenue, Denver, IN 14560'),
 ('CareNow Urgent Care', 'URGENT_CARE', '555-3579', 'info5999@carenowurgentcare.org', '3175 Main Drive, Honolulu, DC 82057');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Safeway Pharmacy', 'PHARMACY', '555-7609', 'info6000@safewaypharmacy.org', '4700 Main Boulevard, Seattle, AZ 69551'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-4893', 'info6001@nextcareurgentcare.org', '3851 Oak Avenue, Houston, DE 76004'),
 ('Community Health Center', 'OTHER', '555-9572', 'info6002@communityhealthcenter.org', '3515 Main Drive, San Diego, OK 65317'),
@@ -7007,7 +7007,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Community Health Center', 'OTHER', '555-5998', 'info6997@communityhealthcenter.org', '9235 Main Drive, Washington, NJ 44482'),
 ('CareNow Urgent Care', 'URGENT_CARE', '555-9535', 'info6998@carenowurgentcare.org', '8025 Second Drive, Wichita, FL 19102'),
 ('Pain Management Clinic', 'CLINIC', '555-5519', 'info6999@painmanagementclinic.org', '9624 Second Drive, Portland, IN 74377');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Mayo Laboratories', 'LAB', '555-9037', 'info7000@mayolaboratories.org', '7043 Cedar Avenue, Cleveland, KY 12624'),
 ('Community Health Center', 'OTHER', '555-5590', 'info7001@communityhealthcenter.org', '7995 Oak Drive, Nashville, WY 28665'),
 ('Regional Health System', 'HOSPITAL', '555-1633', 'info7002@regionalhealthsystem.org', '7501 Oak Boulevard, Milwaukee, ND 98921'),
@@ -8008,7 +8008,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('CareNow Urgent Care', 'URGENT_CARE', '555-8654', 'info7997@carenowurgentcare.org', '4048 Maple Boulevard, Miami, NY 15286'),
 ('Research Regional Medical Center', 'HOSPITAL', '555-3273', 'info7998@researchregionalmedicalcenter.org', '5551 Maple Street, Houston, WV 35026'),
 ('Safeway Pharmacy', 'PHARMACY', '555-2695', 'info7999@safewaypharmacy.org', '4196 Cedar Avenue, San Francisco, KY 98013');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('H-E-B Pharmacy', 'PHARMACY', '555-1558', 'info8000@h-e-bpharmacy.org', '4993 Maple Street, Riverside, CO 44613'),
 ('LabCorp Laboratories', 'LAB', '555-9715', 'info8001@labcorplaboratories.org', '2649 Oak Boulevard, Aurora, CO 94961'),
 ('Giant Pharmacy', 'PHARMACY', '555-4522', 'info8002@giantpharmacy.org', '1081 Pine Boulevard, Washington, ME 78510'),
@@ -9009,7 +9009,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('City Health Center', 'OTHER', '555-5631', 'info8997@cityhealthcenter.org', '7083 Pine Drive, Riverside, ND 20792'),
 ('Specialty Institute', 'CLINIC', '555-8405', 'info8998@specialtyinstitute.org', '5862 Elm Street, Chicago, OH 22411'),
 ('Ear Nose Throat Practice', 'CLINIC', '555-5407', 'info8999@earnosethroatpractice.org', '6826 Elm Avenue, San Francisco, IN 75500');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('County Health Center', 'OTHER', '555-9922', 'info9000@countyhealthcenter.org', '4541 Cedar Boulevard, New York, MA 54322'),
 ('Heart Hospital', 'HOSPITAL', '555-2862', 'info9001@hearthospital.org', '4968 First Street, Chicago, HI 57603'),
 ('CareNow Urgent Care', 'URGENT_CARE', '555-1645', 'info9002@carenowurgentcare.org', '7816 Maple Boulevard, St. Louis, TN 38257'),
@@ -10010,7 +10010,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Cleveland Laboratories', 'LAB', '555-3445', 'info9997@clevelandlaboratories.org', '731 Pine Street, Detroit, TX 66795'),
 ('CareNow Urgent Care', 'URGENT_CARE', '555-6211', 'info9998@carenowurgentcare.org', '9488 Oak Street, Columbus, AK 61884'),
 ('City Health Center', 'OTHER', '555-7756', 'info9999@cityhealthcenter.org', '4855 Oak Street, Fresno, IN 26629');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('LabCorp Laboratories', 'LAB', '555-6024', 'info10000@labcorplaboratories.org', '1239 Main Drive, Austin, DC 99945'),
 ('ARUP Laboratories', 'LAB', '555-8631', 'info10001@aruplaboratories.org', '5470 Second Street, Fort Worth, MA 54140'),
 ('Quest Laboratories', 'LAB', '555-7665', 'info10002@questlaboratories.org', '4511 Main Boulevard, Riverside, SC 38598'),
@@ -11011,7 +11011,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('LabCorp Laboratories', 'LAB', '555-4024', 'info10997@labcorplaboratories.org', '1919 Pine Drive, Seattle, KS 84803'),
 ('Safeway Pharmacy', 'PHARMACY', '555-9288', 'info10998@safewaypharmacy.org', '3842 Main Avenue, Austin, NC 56397'),
 ('Mayo Laboratories', 'LAB', '555-6593', 'info10999@mayolaboratories.org', '5235 Second Drive, Milwaukee, MO 94707');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Oncology Associates', 'CLINIC', '555-8197', 'info11000@oncologyassociates.org', '9885 Pine Avenue, Sacramento, MT 78709'),
 ('Costco Pharmacy', 'PHARMACY', '555-9420', 'info11001@costcopharmacy.org', '1775 Elm Boulevard, Portland, CA 91211'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-3885', 'info11002@medexpressurgentcare.org', '8965 Maple Drive, Las Vegas, AR 63235'),
@@ -12012,7 +12012,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('CareNow Urgent Care', 'URGENT_CARE', '555-1678', 'info11997@carenowurgentcare.org', '193 Maple Boulevard, Atlanta, IN 95660'),
 ('Community Health Center', 'OTHER', '555-4677', 'info11998@communityhealthcenter.org', '2292 Pine Boulevard, Cleveland, MD 66733'),
 ('County Health Center', 'OTHER', '555-1020', 'info11999@countyhealthcenter.org', '3990 Cedar Avenue, Minneapolis, NY 61986');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('County Health Center', 'OTHER', '555-7646', 'info12000@countyhealthcenter.org', '4308 Pine Street, Bakersfield, RI 58091'),
 ('Mental Health Institute', 'CLINIC', '555-5212', 'info12001@mentalhealthinstitute.org', '4382 Second Avenue, Austin, OH 39082'),
 ('Family Clinic', 'CLINIC', '555-2188', 'info12002@familyclinic.org', '6123 First Street, Portland, IA 60532'),
@@ -13013,7 +13013,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Eye Center', 'CLINIC', '555-6476', 'info12997@eyecenter.org', '3643 Second Avenue, New Orleans, NJ 91322'),
 ('Methodist Medical Center', 'HOSPITAL', '555-6307', 'info12998@methodistmedicalcenter.org', '8750 Oak Street, Aurora, ME 52664'),
 ('CVS Pharmacy', 'PHARMACY', '555-6907', 'info12999@cvspharmacy.org', '2393 First Boulevard, Baltimore, CT 36978');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Publix Pharmacy', 'PHARMACY', '555-3498', 'info13000@publixpharmacy.org', '5941 Pine Street, Seattle, OK 61559'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-8391', 'info13001@nextcareurgentcare.org', '892 Pine Drive, Tampa, CA 80009'),
 ('County Health Center', 'OTHER', '555-8738', 'info13002@countyhealthcenter.org', '3601 Cedar Avenue, Louisville, IL 61247'),
@@ -14014,7 +14014,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('ARUP Laboratories', 'LAB', '555-2108', 'info13997@aruplaboratories.org', '992 Pine Boulevard, New Orleans, ME 36670'),
 ('Community Health Center', 'OTHER', '555-2327', 'info13998@communityhealthcenter.org', '8385 Pine Drive, Washington, GA 15915'),
 ('Community Health Center', 'OTHER', '555-3280', 'info13999@communityhealthcenter.org', '4008 Main Street, Charlotte, MS 92087');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('CareNow Urgent Care', 'URGENT_CARE', '555-7119', 'info14000@carenowurgentcare.org', '1558 First Avenue, Aurora, MN 81484'),
 ('H-E-B Pharmacy', 'PHARMACY', '555-8960', 'info14001@h-e-bpharmacy.org', '8767 Second Avenue, Milwaukee, NE 49353'),
 ('Community Health Center', 'OTHER', '555-7644', 'info14002@communityhealthcenter.org', '9856 First Avenue, Tampa, VA 64864'),
@@ -15015,7 +15015,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('LabCorp Laboratories', 'LAB', '555-2380', 'info14997@labcorplaboratories.org', '3962 Maple Drive, Sacramento, WV 74276'),
 ('Community Health Center', 'OTHER', '555-4633', 'info14998@communityhealthcenter.org', '679 Oak Avenue, Fresno, IN 12356'),
 ('Pediatric Group', 'CLINIC', '555-7188', 'info14999@pediatricgroup.org', '2937 Maple Avenue, Houston, VT 68505');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Quest Laboratories', 'LAB', '555-4009', 'info15000@questlaboratories.org', '3225 Cedar Avenue, Tucson, WY 80940'),
 ('Heart Health System', 'HOSPITAL', '555-4542', 'info15001@hearthealthsystem.org', '9596 Oak Avenue, Aurora, NE 72183'),
 ('County Health Center', 'OTHER', '555-9821', 'info15002@countyhealthcenter.org', '9046 Elm Avenue, Nashville, NV 30168'),
@@ -16016,7 +16016,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Presbyterian Health System', 'HOSPITAL', '555-7684', 'info15997@presbyterianhealthsystem.org', '8073 Maple Boulevard, Seattle, NC 65265'),
 ('County Health Center', 'OTHER', '555-2027', 'info15998@countyhealthcenter.org', '6126 Second Boulevard, Milwaukee, RI 32951'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-3261', 'info15999@nextcareurgentcare.org', '5104 Pine Drive, Bakersfield, LA 84667');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Dermatology Center', 'CLINIC', '555-3537', 'info16000@dermatologycenter.org', '3061 Elm Drive, Charlotte, NV 28519'),
 ('ARUP Laboratories', 'LAB', '555-5993', 'info16001@aruplaboratories.org', '2531 First Street, New Orleans, MD 67987'),
 ('Cardiology Center', 'CLINIC', '555-9080', 'info16002@cardiologycenter.org', '8774 Main Drive, Seattle, LA 28999'),
@@ -17017,7 +17017,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Specialty Medical Center', 'HOSPITAL', '555-3262', 'info16997@specialtymedicalcenter.org', '3116 Cedar Boulevard, Las Vegas, IN 97869'),
 ('Mayo Laboratories', 'LAB', '555-9096', 'info16998@mayolaboratories.org', '9991 Elm Drive, Honolulu, AK 22849'),
 ('County Health Center', 'OTHER', '555-9462', 'info16999@countyhealthcenter.org', '1329 Cedar Drive, New York, CT 98499');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-5921', 'info17000@medexpressurgentcare.org', '8987 Main Street, Memphis, KS 73527'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-6295', 'info17001@medexpressurgentcare.org', '1889 Main Drive, Washington, MN 26782'),
 ('Walgreens Pharmacy', 'PHARMACY', '555-7209', 'info17002@walgreenspharmacy.org', '9206 Maple Street, Dallas, IL 56672'),
@@ -18018,7 +18018,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('ARUP Laboratories', 'LAB', '555-7796', 'info17997@aruplaboratories.org', '5232 First Avenue, Santa Ana, MI 30572'),
 ('Methodist Health System', 'HOSPITAL', '555-3360', 'info17998@methodisthealthsystem.org', '5736 Cedar Avenue, Indianapolis, UT 45456'),
 ('Walmart Pharmacy', 'PHARMACY', '555-5149', 'info17999@walmartpharmacy.org', '8864 Main Boulevard, Houston, IA 56438');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('County Health Center', 'OTHER', '555-8167', 'info18000@countyhealthcenter.org', '8295 Maple Avenue, Honolulu, AZ 96657'),
 ('City Health Center', 'OTHER', '555-3854', 'info18001@cityhealthcenter.org', '6130 Oak Street, Santa Ana, MN 37599'),
 ('Presbyterian Health System', 'HOSPITAL', '555-9839', 'info18002@presbyterianhealthsystem.org', '9004 Main Street, Portland, PA 55430'),
@@ -19019,7 +19019,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('BioReference Laboratories', 'LAB', '555-7715', 'info18997@bioreferencelaboratories.org', '4001 Maple Avenue, Minneapolis, IL 37297'),
 ('Oncology Institute', 'CLINIC', '555-5702', 'info18998@oncologyinstitute.org', '3011 Elm Avenue, Tucson, GA 45852'),
 ('Pediatric Practice', 'CLINIC', '555-8914', 'info18999@pediatricpractice.org', '9380 Cedar Street, Sacramento, IN 82989');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Pain Management Group', 'CLINIC', '555-4824', 'info19000@painmanagementgroup.org', '2247 Cedar Street, Boston, VT 34576'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-2190', 'info19001@medexpressurgentcare.org', '4282 Second Drive, Aurora, WI 23354'),
 ('CareNow Urgent Care', 'URGENT_CARE', '555-1152', 'info19002@carenowurgentcare.org', '4236 First Boulevard, Corpus Christi, WA 25518'),
@@ -20020,7 +20020,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('City Health Center', 'OTHER', '555-6861', 'info19997@cityhealthcenter.org', '3703 Main Boulevard, New Orleans, DC 55679'),
 ('County Health Center', 'OTHER', '555-4581', 'info19998@countyhealthcenter.org', '4974 Main Street, Aurora, ND 69193'),
 ('Mayo Laboratories', 'LAB', '555-1556', 'info19999@mayolaboratories.org', '5030 Second Street, Philadelphia, MT 76251');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('General Hospital', 'HOSPITAL', '555-9462', 'info20000@generalhospital.org', '4716 Main Avenue, Sacramento, KY 60346'),
 ('Dermatology Associates', 'CLINIC', '555-1070', 'info20001@dermatologyassociates.org', '5748 Pine Drive, Milwaukee, AR 15415'),
 ('Walgreens Pharmacy', 'PHARMACY', '555-8738', 'info20002@walgreenspharmacy.org', '2497 Maple Drive, Arlington, ID 42288'),
@@ -21021,7 +21021,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('CareNow Urgent Care', 'URGENT_CARE', '555-5373', 'info20997@carenowurgentcare.org', '9459 Maple Avenue, Bakersfield, WV 63375'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-3459', 'info20998@medexpressurgentcare.org', '2614 Cedar Drive, Santa Ana, OH 73071'),
 ('Walgreens Pharmacy', 'PHARMACY', '555-5268', 'info20999@walgreenspharmacy.org', '9307 Maple Avenue, Miami, NM 70255');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('NextCare Urgent Care', 'URGENT_CARE', '555-6177', 'info21000@nextcareurgentcare.org', '435 Main Boulevard, Houston, GA 94565'),
 ('Meijer Pharmacy', 'PHARMACY', '555-6234', 'info21001@meijerpharmacy.org', '3734 Oak Boulevard, Fresno, ND 61364'),
 ('General Hospital', 'HOSPITAL', '555-2509', 'info21002@generalhospital.org', '3023 Maple Avenue, Houston, CO 46445'),
@@ -22022,7 +22022,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('City Health Center', 'OTHER', '555-4525', 'info21997@cityhealthcenter.org', '2642 First Street, Honolulu, DC 56812'),
 ('Pediatric Institute', 'CLINIC', '555-9147', 'info21998@pediatricinstitute.org', '5552 Main Street, Minneapolis, MO 70443'),
 ('Target Pharmacy', 'PHARMACY', '555-1711', 'info21999@targetpharmacy.org', '3049 Elm Boulevard, Bakersfield, OK 42731');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Costco Pharmacy', 'PHARMACY', '555-2076', 'info22000@costcopharmacy.org', '4998 First Drive, Detroit, ND 83452'),
 ('Cleveland Laboratories', 'LAB', '555-9026', 'info22001@clevelandlaboratories.org', '8685 Maple Boulevard, Louisville, WA 39290'),
 ('Ear Nose Throat Institute', 'CLINIC', '555-4409', 'info22002@earnosethroatinstitute.org', '2830 Main Boulevard, Chicago, WI 32490'),
@@ -23023,7 +23023,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('County Hospital', 'HOSPITAL', '555-7448', 'info22997@countyhospital.org', '9795 Second Drive, Indianapolis, LA 55620'),
 ('ARUP Laboratories', 'LAB', '555-1610', 'info22998@aruplaboratories.org', '1840 Maple Avenue, Corpus Christi, SC 22454'),
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-1655', 'info22999@medexpressurgentcare.org', '1200 Main Avenue, Corpus Christi, NV 69743');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Community Health Center', 'OTHER', '555-8465', 'info23000@communityhealthcenter.org', '6040 Elm Drive, Atlanta, AZ 75257'),
 ('Kroger Pharmacy', 'PHARMACY', '555-6065', 'info23001@krogerpharmacy.org', '1235 Oak Boulevard, Denver, DE 65844'),
 ('CVS Pharmacy', 'PHARMACY', '555-1220', 'info23002@cvspharmacy.org', '1150 First Avenue, Anaheim, IN 77561'),
@@ -24024,7 +24024,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Community Health Center', 'OTHER', '555-3721', 'info23997@communityhealthcenter.org', '4196 Cedar Avenue, Austin, WI 50886'),
 ('Dermatology Practice', 'CLINIC', '555-6835', 'info23998@dermatologypractice.org', '4014 Maple Drive, Tampa, AL 50848'),
 ('County Health Center', 'OTHER', '555-7709', 'info23999@countyhealthcenter.org', '7081 First Avenue, Indianapolis, NY 64311');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Mental Health Institute', 'CLINIC', '555-2225', 'info24000@mentalhealthinstitute.org', '846 Main Avenue, San Jose, KY 34984'),
 ('Primary Care Associates', 'CLINIC', '555-8566', 'info24001@primarycareassociates.org', '1611 Elm Boulevard, Austin, ID 42836'),
 ('Presbyterian Medical Center', 'HOSPITAL', '555-7372', 'info24002@presbyterianmedicalcenter.org', '2903 Cedar Street, Fresno, CT 79664'),
@@ -25025,7 +25025,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Safeway Pharmacy', 'PHARMACY', '555-6747', 'info24997@safewaypharmacy.org', '9426 Second Boulevard, Houston, MN 17080'),
 ('Good Neighbor Pharmacy', 'PHARMACY', '555-5155', 'info24998@goodneighborpharmacy.org', '7842 Oak Street, Charlotte, WI 31486'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-5301', 'info24999@nextcareurgentcare.org', '8656 Main Street, Anaheim, IN 30312');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Family Institute', 'CLINIC', '555-1158', 'info25000@familyinstitute.org', '3741 Elm Drive, Denver, RI 70476'),
 ('Cleveland Laboratories', 'LAB', '555-7431', 'info25001@clevelandlaboratories.org', '222 Elm Boulevard, Albuquerque, WI 15980'),
 ('BioReference Laboratories', 'LAB', '555-5343', 'info25002@bioreferencelaboratories.org', '6198 Main Drive, Fort Worth, AR 86855'),
@@ -26026,7 +26026,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('NextCare Urgent Care', 'URGENT_CARE', '555-1733', 'info25997@nextcareurgentcare.org', '7222 Second Avenue, Bakersfield, WA 92356'),
 ('Walgreens Pharmacy', 'PHARMACY', '555-7411', 'info25998@walgreenspharmacy.org', '6610 Main Drive, Seattle, IL 65990'),
 ('Good Neighbor Pharmacy', 'PHARMACY', '555-5448', 'info25999@goodneighborpharmacy.org', '7909 Oak Avenue, St. Louis, WA 35468');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Primary Care Group', 'CLINIC', '555-1762', 'info26000@primarycaregroup.org', '8222 Maple Boulevard, New York, RI 15364'),
 ('County Health Center', 'OTHER', '555-2012', 'info26001@countyhealthcenter.org', '3410 First Drive, Riverside, ID 34686'),
 ('Neurology Practice', 'CLINIC', '555-9271', 'info26002@neurologypractice.org', '2606 Pine Avenue, New Orleans, CA 53196'),
@@ -27027,7 +27027,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('Memorial Medical Center', 'HOSPITAL', '555-7926', 'info26997@memorialmedicalcenter.org', '7914 Pine Avenue, Minneapolis, RI 21480'),
 ('Pediatric Institute', 'CLINIC', '555-7398', 'info26998@pediatricinstitute.org', '1013 Second Avenue, Louisville, WV 15941'),
 ('Cleveland Laboratories', 'LAB', '555-6744', 'info26999@clevelandlaboratories.org', '6158 First Drive, Dallas, WV 82409');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('City Health Center', 'OTHER', '555-3679', 'info27000@cityhealthcenter.org', '2756 Elm Street, New York, MI 71000'),
 ('Methodist Medical Center', 'HOSPITAL', '555-8405', 'info27001@methodistmedicalcenter.org', '8368 Pine Drive, Detroit, MT 99116'),
 ('Good Neighbor Pharmacy', 'PHARMACY', '555-2116', 'info27002@goodneighborpharmacy.org', '2469 Maple Boulevard, Aurora, VT 17601'),
@@ -28028,7 +28028,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('CareNow Urgent Care', 'URGENT_CARE', '555-7734', 'info27997@carenowurgentcare.org', '3093 First Avenue, Houston, ID 48312'),
 ('University Medical Center', 'HOSPITAL', '555-3386', 'info27998@universitymedicalcenter.org', '8286 Pine Drive, San Diego, RI 65767'),
 ('City Health Center', 'OTHER', '555-7637', 'info27999@cityhealthcenter.org', '7088 Elm Drive, Riverside, GA 10404');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('Pediatric Clinic', 'CLINIC', '555-4788', 'info28000@pediatricclinic.org', '4240 Maple Street, Corpus Christi, PA 58376'),
 ('Publix Pharmacy', 'PHARMACY', '555-6673', 'info28001@publixpharmacy.org', '176 Second Avenue, New York, AZ 77247'),
 ('County Health Center', 'OTHER', '555-5864', 'info28002@countyhealthcenter.org', '5695 Maple Street, Boston, WA 79304'),
@@ -29029,7 +29029,7 @@ INSERT INTO institution (name, institution_type, phone, email, address) VALUES
 ('County Health Center', 'OTHER', '555-4949', 'info28997@countyhealthcenter.org', '2163 First Avenue, Los Angeles, MS 75512'),
 ('Walgreens Pharmacy', 'PHARMACY', '555-3204', 'info28998@walgreenspharmacy.org', '7234 First Street, Austin, IA 90554'),
 ('CareNow Urgent Care', 'URGENT_CARE', '555-1224', 'info28999@carenowurgentcare.org', '1410 Main Avenue, Louisville, SD 34938');
-INSERT INTO institution (name, institution_type, phone, email, address) VALUES
+INSERT IGNORE INTO institution (name, institution_type, phone, email, address) VALUES
 ('MedExpress Urgent Care', 'URGENT_CARE', '555-8815', 'info29000@medexpressurgentcare.org', '1077 Maple Avenue, Jacksonville, NE 11977'),
 ('County Regional Medical Center', 'HOSPITAL', '555-6388', 'info29001@countyregionalmedicalcenter.org', '6320 Pine Street, San Jose, UT 74117'),
 ('NextCare Urgent Care', 'URGENT_CARE', '555-1120', 'info29002@nextcareurgentcare.org', '4615 Main Avenue, Columbus, OH 72254'),
