@@ -1,6 +1,6 @@
 -- Allergy data
 ALTER TABLE allergy AUTO_INCREMENT = 1;
-INSERT INTO allergy (allergy_name, allergy_type, description) VALUES
+INSERT IGNORE INTO allergy (allergy_name, allergy_type, description) VALUES
 ('Gold', 'OTHER', 'Runny nose'),
 ('Tetracycline Intolerance', 'MEDICATION', 'Localized redness'),
 ('Dental Dam', 'LATEX', 'Watery eyes'),
