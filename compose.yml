@@ -7,7 +7,6 @@ services:
       - "8443:443"
     volumes:
       - .:/var/www/html
-      - ./certs:/etc/apache2/ssl
       - php_sessions:/tmp
     depends_on:
       mysql:
@@ -98,7 +97,6 @@ services:
         mysql -h mysql -u root med_helth < /sql/trigger.sql &&
         mysql -h mysql -u root med_helth < /sql/view.sql &&
         mysql -h mysql -u root med_helth < /sql/event.sql &&
-        mysql -h mysql -u root med_helth < /sql/data/institution.sql &&
         mysql -h mysql -u root med_helth < /sql/data/allergy.sql &&
         mysql -h mysql -u root med_helth < /sql/data/medicine.sql &&
         mysql -h mysql -u root med_helth < /sql/data/interactions.sql &&
