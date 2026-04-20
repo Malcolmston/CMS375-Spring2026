@@ -14,7 +14,7 @@ DROP FUNCTION IF EXISTS address_parts;
 CREATE FUNCTION IF NOT EXISTS address_parts   RETURNS STRING  SONAME 'addr_to_point.so';
 
 DROP FUNCTION IF EXISTS address_zip;
-CREATE FUNCTION IF NOT EXISTS address_zip     RETURNS STRING  SONAME 'addr_to_point.so';"
+CREATE FUNCTION IF NOT EXISTS address_zip     RETURNS STRING  SONAME 'addr_to_point.so';
 
 DROP FUNCTION IF EXISTS has_user;
 
