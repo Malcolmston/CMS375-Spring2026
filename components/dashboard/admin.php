@@ -114,6 +114,32 @@ $fullName = trim(
         #dashboard-sidebar.expanded { width:224px; }
 
         #dashboard-main { margin-left:64px; transition:margin-left 0.3s ease; }
+        #dashboard-sidebar.expanded ~ #dashboard-main { margin-left:224px; }
+
+        .sidebar-label { opacity:0; transform:translateX(-6px); transition:opacity 0.2s ease 0.05s, transform 0.2s ease 0.05s; pointer-events:none; }
+        #dashboard-sidebar.expanded .sidebar-label { opacity:1; transform:translateX(0); }
+
+        .sidebar-section-label { opacity:0; max-height:0; overflow:hidden; transition:opacity 0.2s ease, max-height 0.3s ease; }
+        #dashboard-sidebar.expanded .sidebar-section-label { opacity:1; max-height:24px; }
+
+        .sidebar-nav-item { position:relative; }
+        .sidebar-nav-item.active { background:rgba(15,23,42,0.07); color:#0f172a; }
+        .sidebar-nav-item.active .sidebar-icon { color:#0f172a; }
+        .sidebar-nav-item:hover { background:rgba(15,23,42,0.05); color:#0f172a; }
+        .sidebar-nav-item:hover .sidebar-icon { color:#334155; }
+        .sidebar-nav-item.active::before { content:''; position:absolute; left:0; top:20%; height:60%; width:3px; background:linear-gradient(180deg,#1e293b,#475569); border-radius:0 3px 3px 0; }
+
+        .avatar-ring { box-shadow:0 0 0 2px #e2e8f0, 0 0 0 4px rgba(30,41,59,0.08); }
+        #sidebar-toggle i { transition:transform 0.3s ease; }
+        #dashboard-sidebar.expanded #sidebar-toggle i { transform:rotate(180deg); }
+
+        #dashboard-sidebar:not(.expanded) .sidebar-nav-item:hover::after {
+            content:attr(data-tooltip); position:absolute; left:calc(100% + 10px); top:50%;
+            transform:translateY(-50%); background:#1e293b; color:#f8fafc;
+            font-size:11px; font-weight:500; padding:4px 10px; border-radius:6px;
+            white-space:nowrap; pointer-events:none; z-index:100;
+        }
+
         @media (max-width: 768px) {
             #dashboard-sidebar { position:fixed; z-index:50; height:100%; }
             #dashboard-main { margin-left:0; }
@@ -123,54 +149,71 @@ $fullName = trim(
 <body class="bg-slate-50 min-h-screen">
 
 <!-- ── Sidebar ─────────────────────────────────────────────────────────────── -->
-<nav id="dashboard-sidebar" class="fixed left-0 top-0 h-full bg-slate-800 flex flex-col justify-between z-40">
-    <div>
-        <div class="h-16 flex items-center justify-center border-b border-slate-700">
-            <a href="/dashboard" class="text-white font-semibold text-lg tracking-tight" style="font-family: 'DM Serif Display', serif;">M</a>
-        </div>
+<aside id="dashboard-sidebar" class="fixed left-0 top-0 h-full z-40 bg-white border-r border-slate-200/80 shadow-sm flex flex-col select-none">
 
-        <!-- Tab Icons -->
-        <div class="py-4 space-y-1" id="sidebar-tabs">
-            <?php
-            $tabs = [
-                ['icon' => 'fa-user', 'id' => 'account', 'label' => 'Account'],
-                ['icon' => 'fa-cogs', 'id' => 'admin-tools', 'label' => 'Admin Tools'],
-                ['icon' => 'fa-chart-bar', 'id' => 'reports', 'label' => 'Reports'],
-                ['icon' => 'fa-lock', 'id' => 'access-control', 'label' => 'Access Control'],
-                ['icon' => 'fa-folder', 'id' => 'data', 'label' => 'Data Retrieval'],
-            ];
-            foreach ($tabs as $t): ?>
-            <a href="#<?= $t['id'] ?>"
-               class="flex items-center px-5 py-3 text-slate-300 hover:bg-slate-700 hover:text-white transition-colors"
-               title="<?= $t['label'] ?>">
-                <i class="fas <?= $t['icon'] ?> text-lg"></i>
-                <span class="ml-3 tab-label whitespace-nowrap"><?= $t['label'] ?></span>
-            </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-
-    <div class="p-4 border-t border-slate-700">
-        <a href="/logout" class="flex items-center justify-center text-slate-400 hover:text-red-400 transition-colors py-2">
-            <i class="fas fa-sign-out-alt"></i>
-            <span class="ml-2 tab-label whitespace-nowrap">Logout</span>
-        </a>
-    </div>
-</nav>
-
-<!-- ── Main Content ───────────────────────────────────────────────────────── -->
-<main id="dashboard-main" class="p-8">
-    <!-- Header -->
-    <header class="flex items-center justify-between mb-8">
-        <div>
-            <h1 class="text-2xl font-semibold text-slate-800" style="font-family: 'DM Serif Display', serif;">Admin Dashboard</h1>
-            <p class="text-slate-500 text-sm mt-1">Welcome back, <?= htmlspecialchars($fullName) ?></p>
-        </div>
-        <div class="flex items-center gap-4">
-            <div class="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white font-medium">
-                <?= $initials ?>
+    <div class="flex items-center justify-between px-3 pt-5 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="avatar-ring w-9 h-9 rounded-full bg-gradient-to-br from-indigo-600 to-indigo-400 flex-shrink-0 flex items-center justify-center text-white text-xs font-semibold tracking-wide">
+                <?= htmlspecialchars($initials) ?>
+            </div>
+            <div class="sidebar-label min-w-0">
+                <p class="text-xs font-semibold text-slate-800 truncate leading-tight"><?= htmlspecialchars($fullName) ?></p>
+                <p class="text-[10px] text-slate-400 font-medium tracking-wide uppercase">Admin</p>
             </div>
         </div>
+        <button id="sidebar-toggle" class="flex-shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all duration-200">
+            <i class="fas fa-chevron-right text-xs"></i>
+        </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2 space-y-0.5">
+        <div class="sidebar-section-label px-2 pb-1">
+            <span class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest">Dashboard</span>
+        </div>
+
+        <button class="sidebar-nav-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-slate-500 transition-all duration-200 active" data-panel="account" data-tooltip="Account">
+            <i class="sidebar-icon fas fa-user w-5 h-5 flex-shrink-0 text-slate-600 transition-colors duration-200"></i>
+            <span class="sidebar-label text-sm font-medium text-slate-700">Account</span>
+        </button>
+
+        <div class="py-3 px-2">
+            <div class="relative flex items-center">
+                <div class="flex-grow border-t border-slate-200"></div>
+                <span class="sidebar-section-label flex-shrink mx-2 text-[9px] font-semibold text-slate-400 uppercase tracking-widest">Admin</span>
+                <div class="flex-grow border-t border-slate-200"></div>
+            </div>
+        </div>
+
+        <a href="/admin/users" class="sidebar-nav-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-slate-500 hover:bg-slate-50 transition-all duration-200" data-tooltip="User Management">
+            <i class="fas fa-users w-5 h-5 flex-shrink-0 text-slate-600"></i>
+            <span class="sidebar-label text-sm font-medium text-slate-700">User Management</span>
+        </a>
+
+        <a href="/admin/institutions" class="sidebar-nav-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-slate-500 hover:bg-slate-50 transition-all duration-200" data-tooltip="Institutions">
+            <i class="fas fa-hospital w-5 h-5 flex-shrink-0 text-slate-600"></i>
+            <span class="sidebar-label text-sm font-medium text-slate-700">Institutions</span>
+        </a>
+
+        <button class="sidebar-nav-item w-full flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-slate-500 transition-all duration-200" data-panel="access-control" data-tooltip="Security">
+            <i class="sidebar-icon fas fa-shield-alt w-5 h-5 flex-shrink-0 text-slate-600 transition-colors duration-200"></i>
+            <span class="sidebar-label text-sm font-medium text-slate-700">Security</span>
+        </button>
+    </nav>
+
+    <div class="p-2 border-t border-slate-100">
+        <a href="/logout" class="flex items-center gap-3 px-2.5 py-2.5 rounded-xl text-slate-400 hover:text-red-500 hover:bg-red-50">
+            <i class="fas fa-sign-out-alt w-5"></i><span class="sidebar-label text-sm font-medium">Logout</span>
+        </a>
+    </div>
+</aside>
+
+<!-- ── Main Content ───────────────────────────────────────────────────────── -->
+<main id="dashboard-main" class="ml-16 p-8">
+    <div class="max-w-5xl mx-auto">
+    <!-- Header -->
+    <header class="mb-8">
+        <h1 class="text-2xl font-light text-slate-800" style="font-family: 'DM Serif Display', serif;">Admin Dashboard</h1>
+        <p class="text-sm text-slate-500 mt-1">Welcome back, <?= htmlspecialchars($fullName) ?></p>
     </header>
 
     <!-- Flash Message -->
@@ -181,10 +224,10 @@ $fullName = trim(
     <?php endif; ?>
 
     <!-- Panels Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div id="panel-account" class="panel grid grid-cols-1 lg:grid-cols-3 gap-6 active">
 
         <!-- Account Panel -->
-        <section id="account" class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <section class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
             <h2 class="text-lg font-semibold text-slate-800 mb-4">Account Information</h2>
 
             <form method="POST" action="/dashboard/admin" class="space-y-5">
@@ -278,119 +321,58 @@ $fullName = trim(
                     <i class="fas fa-calendar w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center"></i>
                     <div>
                         <p class="text-xs text-indigo-200">Joined</p>
-                        <p class="font-medium"><?= htmlspecialchars($admin->getCreatedAt() ? date('M j, Y', strtotime($admin->getCreatedAt())) : '—') ?></p>
+                        <p class="font-medium"><?= $admin->getCreatedAt() ? (($admin->getCreatedAt() instanceof DateTime) ? $admin->getCreatedAt()->format('M j, Y') : date('M j, Y', strtotime($admin->getCreatedAt()))) : '—' ?></p>
                     </div>
                 </div>
             </div>
         </aside>
 
-        <!-- Admin Tools Panel -->
-        <section id="admin-tools" class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <h2 class="text-lg font-semibold text-slate-800 mb-4">Admin Tools</h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <a href="/admin/users" class="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:shadow-md transition-all group">
-                    <i class="fas fa-users text-2xl block mb-2"></i>
-                    <span class="font-medium text-slate-700 group-hover:text-indigo-600">User Management</span>
-                </a>
-                <a href="/admin/roles" class="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:shadow-md transition-all group">
-                    <i class="fas fa-shield-alt text-2xl block mb-2"></i>
-                    <span class="font-medium text-slate-700 group-hover:text-indigo-600">Role Management</span>
-                </a>
-                <a href="/admin/settings" class="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:shadow-md transition-all group">
-                    <i class="fas fa-cogs text-2xl block mb-2"></i>
-                    <span class="font-medium text-slate-700 group-hover:text-indigo-600">System Settings</span>
-                </a>
-                <a href="/admin/audit" class="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:shadow-md transition-all group">
-                    <i class="fas fa-clipboard-list text-2xl block mb-2"></i>
-                    <span class="font-medium text-slate-700 group-hover:text-indigo-600">Audit Logs</span>
-                </a>
-                <a href="/admin/backup" class="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:shadow-md transition-all group">
-                    <i class="fas fa-save text-2xl block mb-2"></i>
-                    <span class="font-medium text-slate-700 group-hover:text-indigo-600">Backup & Restore</span>
-                </a>
-            </div>
-        </section>
+    </div>
 
-        <!-- Access Control Panel -->
-        <section id="access-control" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <h2 class="text-lg font-semibold text-slate-800 mb-4">Security</h2>
-
-            <form method="POST" action="/dashboard/admin" class="space-y-4">
-                <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
-                <input type="hidden" name="action" value="change_password">
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-600 mb-1">Current Password</label>
-                    <input type="password" name="old_password"
-                           class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-600 mb-1">New Password</label>
-                    <input type="password" name="new_password"
-                           class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-600 mb-1">Confirm New Password</label>
-                    <input type="password" name="confirm_password"
-                           class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition">
-                </div>
-
-                <button type="submit" class="w-full px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-medium rounded-lg transition-colors">
-                    Change Password
-                </button>
-            </form>
-        </section>
-
-        <!-- Reports Panel -->
-        <section id="reports" class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <h2 class="text-lg font-semibold text-slate-800 mb-4">Reports & Analytics</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                    <h4 class="font-medium text-slate-700 mb-2">System Overview</h4>
-                    <p class="text-slate-500 text-sm">View overall system statistics and health metrics.</p>
-                </div>
-                <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                    <h4 class="font-medium text-slate-700 mb-2">User Activity</h4>
-                    <p class="text-slate-500 text-sm">Track user logins, actions, and behavioral patterns.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Data Retrieval Panel -->
-        <section id="data" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
-            <h2 class="text-lg font-semibold text-slate-800 mb-4">Data Retrieval</h2>
-            <p class="text-slate-500 mb-4">Export system data in various formats.</p>
-            <div class="space-y-2">
-                <button disabled class="w-full px-4 py-2 bg-slate-100 text-slate-400 rounded-lg cursor-not-allowed">
-                    Export as PDF
-                </button>
-                <button disabled class="w-full px-4 py-2 bg-slate-100 text-slate-400 rounded-lg cursor-not-allowed">
-                    Export as CSV
-                </button>
-                <p class="text-xs text-slate-400 mt-2">Coming soon</p>
-            </div>
-        </section>
-
+    <!-- Security Panel -->
+    <div id="panel-access-control" class="panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+                <h2 class="text-lg font-semibold text-slate-800 mb-4">Security</h2>
+                <form method="POST" action="/dashboard/admin" class="space-y-4">
+                    <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
+                    <input type="hidden" name="action" value="change_password">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Current Password</label>
+                        <input type="password" name="old_password" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">New Password</label>
+                        <input type="password" name="new_password" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-1">Confirm New Password</label>
+                        <input type="password" name="confirm_password" class="w-full px-4 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition">
+                    </div>
+                    <button type="submit" class="w-full px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-medium rounded-lg transition-colors">Change Password</button>
+                </form>
+            </section>
+        </div>
     </div>
 </main>
 
-<!-- ── Sidebar Toggle ──────────────────────────────────────────────────────── -->
 <script>
 $(document).ready(function() {
-    $('#sidebar-tabs a').on('click', function(e) {
-        var target = $(this).attr('href');
-        if (target.startsWith('#')) {
-            e.preventDefault();
-            var offset = $(target).offset().top - 20;
-            $('html, body').animate({ scrollTop: offset }, 300);
-        }
+    // Sidebar toggle
+    $('#sidebar-toggle').on('click', function() {
+        $('#dashboard-sidebar').toggleClass('expanded');
     });
 
-    // Optional: expand sidebar on hover
-    $('#dashboard-sidebar').hover(
-        function() { $(this).addClass('expanded'); },
-        function() { $(this).removeClass('expanded'); }
-    );
+    // Navigation - toggle panels
+    $('.sidebar-nav-item[data-panel]').on('click', function() {
+        var panel = $(this).data('panel');
+        if (panel) {
+            $('.panel').removeClass('active animate__fadeIn').addClass('hidden');
+            $('#panel-' + panel).removeClass('hidden').addClass('active animate__animated animate__fadeIn');
+            $('.sidebar-nav-item').removeClass('active');
+            $(this).addClass('active');
+        }
+    });
 });
 </script>
 
