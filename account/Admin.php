@@ -461,5 +461,130 @@ class Admin extends Account implements Employed
         $result = $stmt->get_result();
         return $result->fetch_all(MYSQLI_ASSOC);
     }
+
+    /**
+     * Get users with pagination and filtering
+     *
+     * @param string $filter Filter: 'all', 'patients', 'staff', 'admins'
+     * @param string $search Search term
+     * @param int $page Page number (1-based)
+     * @param int $perPage Items per page
+     * @return array Array of users
+     */
+    public function getUsers(string $filter = 'all', string $search = '', int $page = 1, int $perPage = 100): array
+    {
+        $sql = "SELECT id, firstname, lastname, middlename, email, phone, gender, age, created_at, role
+                FROM view_user_roles
+                WHERE deleted_at IS NULL";
+
+        $params = [];
+        $types = '';
+
+        if ($filter === 'patients') {
+            $sql .= " AND role = 'PATIENT'";
+        } elseif ($filter === 'staff') {
+            $sql .= " AND role != 'PATIENT'";
+        } elseif ($filter === 'admins') {
+            $sql .= " AND role = 'ADMIN'";
+        }
+
+        if ($search) {
+            $sql .= " AND (firstname LIKE ? OR lastname LIKE ? OR email LIKE ?)";
+            $searchTerm = "%$search%";
+            $params[] = &$searchTerm;
+            $params[] = &$searchTerm;
+            $params[] = &$searchTerm;
+            $types .= 'sss';
+        }
+
+        $offset = ($page - 1) * $perPage;
+        $sql .= " ORDER BY created_at DESC LIMIT ? OFFSET ?";
+
+        $params[] = &$perPage;
+        $params[] = &$offset;
+        $types .= 'ii';
+
+        $stmt = $this->getConnection()->prepare($sql);
+        $stmt->bind_param($types, ...$params);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $users = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $users;
+    }
+
+    /**
+     * Get total user counts by role
+     *
+     * @return array Counts: patients, staff, admins, total
+     */
+    public function getUserCounts(): array
+    {
+        $sql = "SELECT
+            SUM(CASE WHEN role = 'PATIENT' THEN 1 ELSE 0 END) as patients,
+            SUM(CASE WHEN role != 'PATIENT' THEN 1 ELSE 0 END) as staff,
+            SUM(CASE WHEN role = 'ADMIN' THEN 1 ELSE 0 END) as admins,
+            COUNT(*) as total
+            FROM view_user_roles WHERE deleted_at IS NULL";
+        $result = $this->getConnection()->query($sql);
+        return $result->fetch_assoc();
+    }
+
+    /**
+     * Get institution assigned to this admin
+     *
+     * @return array|false Institution data or false
+     */
+    public function getInstitution(): array|false
+    {
+        $sql = "SELECT i.* FROM institution i
+                INNER JOIN institution_user iu ON i.id = iu.institution_id
+                WHERE iu.user_id = ? AND iu.deleted_at IS NULL
+                LIMIT 1";
+
+        $stmt = $this->getConnection()->prepare($sql);
+        $stmt->bind_param('i', $this->id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $institution = $result->fetch_assoc();
+        $stmt->close();
+
+        return $institution;
+    }
+
+    /**
+     * Get institutions with pagination
+     *
+     * @param int $page Page number (1-based)
+     * @param int $perPage Items per page
+     * @return array Array of institutions
+     */
+    public function getInstitutions(int $page = 1, int $perPage = 100): array
+    {
+        $offset = ($page - 1) * $perPage;
+        $sql = "SELECT * FROM view_active_institutions ORDER BY name LIMIT ? OFFSET ?";
+
+        $stmt = $this->getConnection()->prepare($sql);
+        $stmt->bind_param('ii', $perPage, $offset);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $institutions = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $institutions;
+    }
+
+    /**
+     * Get total number of institutions
+     *
+     * @return int Total count
+     */
+    public function getInstitutionCount(): int
+    {
+        $sql = "SELECT COUNT(*) as total FROM view_active_institutions";
+        $result = $this->getConnection()->query($sql);
+        return (int) $result->fetch_assoc()['total'];
+    }
 }
 
