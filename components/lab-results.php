@@ -69,6 +69,7 @@ $labVisits = array_filter($allVisits, fn($v) => ($v['visit_type'] ?? '') === 'LA
                     <?php
                     $statusColors = ['SCHEDULED' => 'bg-blue-100 text-blue-700', 'COMPLETED' => 'bg-green-100 text-green-700', 'CANCELLED' => 'bg-red-100 text-red-700'];
                     $scheduled = new DateTime($visit['scheduled_at']);
+                    $status = $visit['status'] ?? 'PENDING';
                     ?>
                     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
                         <div class="flex items-center justify-between mb-3">
@@ -76,7 +77,7 @@ $labVisits = array_filter($allVisits, fn($v) => ($v['visit_type'] ?? '') === 'LA
                                 <p class="font-semibold text-slate-800"><?= htmlspecialchars($visit['institution_name']) ?></p>
                                 <p class="text-sm text-slate-500"><?= $scheduled->format('M j, Y') ?></p>
                             </div>
-                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold <?= $statusColors[$visit['status']] ?? 'bg-slate-100' ?>"><?= $visit['status'] ?></span>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold <?= $statusColors[$status] ?? 'bg-slate-100' ?>"><?= $status ?></span>
                         </div>
                         <?php if ($visit['diagnosis_summary']): ?>
                             <div class="p-3 bg-slate-50 rounded-lg">
