@@ -112,6 +112,321 @@ journey
 
 ------
 
+## Important Code — Functions & Snippets
+
+### `Connect::getInstance()` — Singleton DB connection
+**File:** `Connect.php:13`
+
+All classes share one MySQL connection. Never call `new mysqli()` directly.
+
+```php
+// Connect.php
+public static function getInstance(): self
+{
+    if (self::$instance === null) {
+        self::$instance = new self();
+    }
+    return self::$instance;
+}
+
+public function getConnection(): mysqli
+{
+    if ($this->conn instanceof mysqli && $this->conn->ping()) {
+        return $this->conn;
+    }
+    // reconnects automatically from env vars
+    $this->conn = new mysqli(
+        getenv('DB_HOST') ?: '127.0.0.1',
+        getenv('DB_USER') ?: 'app',
+        getenv('DB_PASS') ?: 'app',
+        getenv('DB_NAME') ?: 'app',
+        (int)(getenv('DB_PORT') ?: 3308)
+    );
+    $this->conn->set_charset('utf8mb4');
+    return $this->conn;
+}
+```
+
+---
+
+### `Account::getUserById()` — Load any user by ID
+**File:** `account/Account.php:225`
+
+Reads from the `view_user_roles` view which joins the `users` and `user_role` tables. Uses `ST_X`/`ST_Y` to unpack the MySQL `POINT` geometry column into a PHP `Point` object.
+
+```php
+public static function getUserById(int $id): static
+{
+    $instance = new static();
+    $sql = "SELECT *, ST_X(location) AS loc_x, ST_Y(location) AS loc_y
+            FROM view_user_roles WHERE id = ? LIMIT 1";
+    $stmt = $instance->getConnection()->prepare($sql);
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+
+    $instance->location = new Point((float)$row['loc_x'], (float)$row['loc_y']);
+    $instance->role     = role::from($row['role']);
+    // ... sets all other fields
+    return $instance;
+}
+```
+
+---
+
+### `Account::encryptPassword()` / `verifyPassword()` — Password hashing
+**File:** `account/Account.php:201`
+
+Bcrypt with cost 12. Always use these — never store plain text.
+
+```php
+public static function encryptPassword(string $password): string
+{
+    return password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+}
+
+public static function verifyPassword(string $password, string $hash): bool
+{
+    return password_verify($password, $hash);
+}
+```
+
+---
+
+### `StaffLoginTrait::login()` — Role-gated staff login
+**File:** `account/StaffLoginTrait.php:9`
+
+Used by `Physician`, `Nurse`, `Pharmacist`, etc. Each concrete class implements `staffRole()` to return its own `role` enum value, so the same trait enforces role separation at login.
+
+```php
+function login(string $username, string $password): bool
+{
+    $role = $this->staffRole()->value;  // e.g. 'PHYSICIAN'
+    $sql  = "SELECT id, password FROM view_user_role_pwd
+             WHERE email = ? AND role = ? LIMIT 1";
+    $stmt = $this->getConnection()->prepare($sql);
+    $stmt->bind_param('ss', $username, $role);
+    $stmt->execute();
+    $stmt->bind_result($userId, $hash);
+    if (!$stmt->fetch()) { $stmt->close(); return false; }
+    $stmt->close();
+
+    if (!self::verifyPassword($password, $hash)) return false;
+    $this->id = $userId;
+    return true;
+}
+```
+
+---
+
+### `PrescribableTrait::checkDrugInteractions()` — Drug interaction safety check
+**File:** `account/PrescribableTrait.php:263`
+
+Wraps the SQL function `check_drug_interactions()`. Physicians call this before finalising a prescription. Returns the interaction record (severity, description, recommendation) or empty array if safe.
+
+```php
+public function checkDrugInteractions(Medicine $a, Medicine $b): array
+{
+    $stmt = $this->getConnection()->prepare(
+        "SELECT check_drug_interactions(?, ?) AS result"
+    );
+    $stmt->bind_param('ii', $a->getId(), $b->getId());
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    $decoded = json_decode($row['result'] ?? '{}', true);
+    return (is_array($decoded) && !empty($decoded)) ? $decoded : [];
+}
+```
+
+---
+
+### `PrescribableTrait::checkAllergyMedicationConflict()` — Allergy safety check
+**File:** `account/PrescribableTrait.php:239`
+
+Calls the SQL function `check_allergy_medication_conflict()` which matches the medicine's `drug_class` or `generic_name` against the patient's recorded allergies.
+
+```php
+public function checkAllergyMedicationConflict(int $patientId, Medicine $medicine): array
+{
+    $stmt = $this->getConnection()->prepare(
+        "SELECT check_allergy_medication_conflict(?, ?) AS result"
+    );
+    $stmt->bind_param('ii', $patientId, $medicine->getId());
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    return json_decode($row['result'] ?? '{}', true) ?: [];
+}
+```
+
+---
+
+### `VisitTrait::createVisit()` — Schedule a patient visit
+**File:** `account/VisitTrait.php:22`
+
+Delegates to the `create_visit` stored procedure. The `VisitType` enum enforces valid visit types at the PHP level before the call reaches the DB.
+
+```php
+public function createVisit(
+    int $patientId, int $institutionId, VisitType $visitType,
+    DateTime $scheduledAt, string $reason, string $notes
+): bool {
+    $stmt = $this->getConnection()->prepare("CALL create_visit(?, ?, ?, ?, ?, ?)");
+    $typeVal      = $visitType->value;
+    $scheduledStr = $scheduledAt->format('Y-m-d H:i:s');
+    $stmt->bind_param('iissss', $patientId, $institutionId, $typeVal, $scheduledStr, $reason, $notes);
+    $ok = $stmt->execute() && $stmt->affected_rows > 0;
+    $stmt->close();
+    return $ok;
+}
+```
+
+---
+
+### `Account::generatePasswordResetToken()` / `validatePasswordResetToken()` — Forgot-password flow
+**File:** `account/Account.php:354`
+
+Generates a cryptographically random 64-char hex token, stores it via the `generate_password_reset_token` procedure with a 1-hour expiry, then validates it on the reset page.
+
+```php
+public static function generatePasswordResetToken(string $email): string|false
+{
+    $token   = bin2hex(random_bytes(32));          // 64-char hex
+    $expires = date('Y-m-d H:i:s', strtotime('+1 hour'));
+    $stmt = $instance->getConnection()->prepare(
+        "CALL generate_password_reset_token(?, ?, ?)"
+    );
+    $stmt->bind_param("sss", $email, $token, $expires);
+    $stmt->execute();
+    return $stmt->affected_rows > 0 ? $token : false;
+}
+
+public static function validatePasswordResetToken(string $token): int|false
+{
+    // checks view_password_reset_tokens; returns user_id or false if expired
+}
+```
+
+---
+
+### `Account::getNearestInstitutions()` — Geospatial institution lookup
+**File:** `account/Account.php:317`
+
+Calls the SQL function `get_nearest_institutions()` which uses the Haversine formula (6371 km earth radius) to rank institutions by distance. Returns JSON decoded to an array.
+
+```php
+public static function getNearestInstitutions(float $lat, float $lng, int $limit = 100): array
+{
+    $stmt = $conn->prepare("SELECT get_nearest_institutions(?, ?, ?) AS result");
+    $stmt->bind_param("dii", $lat, $lng, $limit);
+    $stmt->execute();
+    $row  = $stmt->get_result()->fetch_assoc();
+    return json_decode($row['result'] ?? '[]', true) ?: [];
+}
+```
+
+**SQL (`sql/function.sql:1412`):**
+```sql
+CREATE FUNCTION get_nearest_institutions(p_lat DECIMAL(10,6), p_lng DECIMAL(10,6), p_limit INT)
+    RETURNS JSON READS SQL DATA
+BEGIN
+    RETURN (SELECT JSON_ARRAYAGG(JSON_OBJECT(
+        'id', id, 'name', name, 'distance_km', distance_km
+    )) FROM (
+        SELECT *, (6371 * ACOS(
+            COS(RADIANS(p_lat)) * COS(RADIANS(loc_x)) *
+            COS(RADIANS(loc_y) - RADIANS(p_lng)) +
+            SIN(RADIANS(p_lat)) * SIN(RADIANS(loc_x))
+        )) AS distance_km
+        FROM view_institution_with_location
+        ORDER BY distance_km ASC LIMIT p_limit
+    ) AS nearest);
+END
+```
+
+---
+
+### `sql/function.sql` — Key SQL functions at a glance
+
+| Function | Purpose |
+|---|---|
+| `has_role(user_id, role)` | Check if a user holds a specific role |
+| `is_staff(user_id)` | True if user is any non-patient staff role |
+| `is_admin(user_id)` | True if user has ADMIN role |
+| `search_patients(term, limit)` | Full-name LIKE search → JSON array |
+| `search_medicine(term)` | Generic/brand name LIKE search → JSON array |
+| `check_drug_interactions(id1, id2)` | Returns interaction record or `{}` |
+| `check_interaction(type1, id1, type2, id2)` | Generic medicine/vaccine interaction check |
+| `check_allergy_medication_conflict(patient, med)` | Matches drug class / generic name vs patient allergies |
+| `get_active_prescriptions(patient_id)` | All active prescriptions → JSON |
+| `prescription_is_expired(id)` | True if status=expired or expire_date < today |
+| `count_active_visits(patient_id)` | Count upcoming SCHEDULED visits |
+| `get_nearest_institutions(lat, lng, limit)` | Haversine-sorted institution list → JSON |
+| `full_name(user_id)` | Returns `"firstname lastname"` string |
+
+---
+
+### `Mail::sendTemplate()` — Templated transactional email
+**File:** `services/Mail.php:55`
+
+All emails go through this. It `ob_start()`/`include`s a PHP template from `services/templates/`, captures the rendered HTML, then hands it to PHPMailer pointing at the Mailpit SMTP container.
+
+```php
+private static function sendTemplate($to, $from, $subject, $template, $data): bool
+{
+    $templatePath = __DIR__ . '/templates/' . $template;
+    ob_start();
+    extract($data, EXTR_SKIP);   // variables become available inside the template
+    include $templatePath;
+    $message = ob_get_clean();
+    return self::send($to, $from, $subject, $message);
+}
+```
+
+Example call site:
+```php
+Mail::sendPasswordReset($fullName, $email, $resetLink, 60);
+Mail::sendAppointmentConfirmed($fullName, $email, $date, $time, $provider, $location);
+Mail::sendLabResults($fullName, $email, $labName, $testName, $resultDate);
+```
+
+---
+
+### `point.c` — C geocoding UDF helpers
+**File:** `sql/c/point.c`
+
+A native C library (compiled as a MySQL UDF) that geocodes addresses via the Nominatim API. Three key functions:
+
+- **`get_point(address)`** — geocodes an address string to `{lat, lon, display_name}`.
+- **`find_nearest(address)`** — progressively strips comma-separated tokens until Nominatim returns a result (handles partial addresses).
+- **`quick_search(address)`** — returns up to `QUICK_SEARCH_LIMIT` candidate results.
+- **`get_address_parts(address)`** — reverse-geocodes to structured `AddressParts` (house number, road, city, state, postcode, country).
+
+```c
+// Fetches raw JSON from any URL using libcurl
+static char *fetch_url(const char *url) {
+    CURL *curl = curl_easy_init();
+    struct ResponseBuffer response = {0};
+    response.data = malloc(1);
+    curl_easy_setopt(curl, CURLOPT_URL, url);
+    curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, write_callback);
+    curl_easy_setopt(curl, CURLOPT_WRITEDATA, &response);
+    curl_easy_perform(curl);
+    curl_easy_cleanup(curl);
+    return response.data;   // caller must free()
+}
+
+// Progressive fallback geocoding
+Point find_nearest(char *address) {
+    // tries "7511 Main Blvd, LA, MO 34908"
+    // then  "LA, MO 34908"
+    // then  "MO 34908"  <- stops before single token
+}
+```
+
+---
+
 
 ** What is the project about (background & motivation)? Why did you choose this idea? **
 
