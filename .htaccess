@@ -88,6 +88,15 @@ RewriteRule ^reset-password$               components/reset-password.php        
 RewriteRule ^dashboard/admin$              components/dashboard/admin.php                   [END]
 RewriteRule ^dashboard/institution$        components/dashboard/institution.php             [END]
 
+# Admin pages
+RewriteRule ^admin/users$                  components/admin/users.php                        [END]
+RewriteRule ^admin/users/create$           components/admin/users.php                        [END]
+RewriteRule ^admin/users/edit$             components/admin/users.php                        [END]
+RewriteRule ^admin/users/view$             components/admin/users.php                        [END]
+RewriteRule ^admin/institutions$            components/admin/institutions.php                 [END]
+RewriteRule ^admin/institutions/create$    components/admin/institutions.php                 [END]
+RewriteRule ^admin/institutions/edit$      components/admin/institutions.php                 [END]
+
 # Staff dashboards
 RewriteRule ^dashboard/staff$              components/dashboard/staff.php                   [END]
 RewriteRule ^dashboard/staff/physician$    components/dashboard/staff/physician.php         [END]
