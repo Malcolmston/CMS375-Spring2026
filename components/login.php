@@ -141,6 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
             <form method="POST" action="/login" id="login-form" class="space-y-5">
                 <input type="hidden" name="route" value="<?= htmlspecialchars($formConfig['route']) ?>">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
@@ -279,7 +280,16 @@ session_set_cookie_params([
 
 session_start();
 
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $route = $_POST['route'] ?? '';
+
+// CSRF validation for POST requests
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'] ?? '')) {
+    abort(400, 'Invalid request');
+}
 
 $_SESSION['ip'] = $_SERVER['REMOTE_ADDR'];
 $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
