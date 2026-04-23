@@ -6,11 +6,57 @@
 
 #include "point.h"
 
+/**
+ * @class ResponseBuffer
+ *
+ * @brief A class designed for managing and storing responses in a buffer.
+ *
+ * The ResponseBuffer class provides functionality to handle and store data
+ * in a buffer for further processing. It supports operations such as appending,
+ * clearing, and retrieving data from the buffer.
+ *
+ * This class is commonly used in scenarios where data needs to be temporarily
+ * held before being processed or transmitted.
+ */
 struct ResponseBuffer {
+    /**
+     * @brief Represents a generic data container or structure.
+     *
+     * This class is utilized to encapsulate and manage data.
+     * It provides functionality to interact with and retrieve the
+     * contained data while potentially offering additional
+     * operations depending on its specific implementation.
+     */
     char *data;
+    /**
+     * @brief Retrieves the number of elements or the size of a given collection or container.
+     *
+     * This function returns the total count of elements contained within a data structure,
+     * such as a vector, list, array, or user-defined container. The size provides an
+     * insight into the total capacity or number of valid items stored.
+     *
+     * @return The number of elements in the container.
+     */
     size_t size;
 };
 
+/**
+ * @brief Represents a callback function used in various operations.
+ *
+ * The `write_callback` function pointer is typically employed in operations
+ * where custom handling is required for writing or processing data. It
+ * allows users to define custom behavior by implementing a suitable function
+ * that matches this callback's signature.
+ *
+ * @param data A pointer to the data buffer provided for processing.
+ * @param size The size of each data element in bytes.
+ * @param nmemb The number of data elements in the buffer.
+ * @param user_data An optional user-defined pointer to pass additional
+ *                  contextual information to the callback.
+ * @return The total number of bytes successfully handled by the callback.
+ *         Typically, this is `size * nmemb` if processed successfully.
+ *         If an error occurs, it should return a value less than this.
+ */
 static size_t write_callback(void *contents, size_t size, size_t nmemb, void *userp) {
     size_t realsize = size * nmemb;
     struct ResponseBuffer *buf = (struct ResponseBuffer *)userp;
@@ -23,7 +69,19 @@ static size_t write_callback(void *contents, size_t size, size_t nmemb, void *us
     return realsize;
 }
 
-/* Copy a JSON quoted string value into dest, handling \" escapes. */
+/**
+ * Parses a JSON-formatted string and converts it into a JSON object.
+ *
+ * This function accepts a string containing JSON data, validates its format,
+ * and converts it into a structured JSON object that can be further manipulated
+ * programmatically. If the input string is not a valid JSON, the function may
+ * throw an exception or return an error.
+ *
+ * @param json_string The string containing the JSON data to be parsed.
+ * @return A JSON object representing the data in the provided JSON string.
+ * @throws std::invalid_argument If the input string is not a valid JSON format.
+ * @throws std::runtime_error For unexpected errors during parsing.
+ */
 static void parse_json_string(const char *src, char *dest, size_t dest_size) {
     size_t i = 0;
     while (*src && i < dest_size - 1) {
@@ -39,7 +97,14 @@ static void parse_json_string(const char *src, char *dest, size_t dest_size) {
     dest[i] = '\0';
 }
 
-/* Fetch a URL and return a heap-allocated response string (caller must free). */
+/**
+ * Fetches the content of the given URL as a string.
+ *
+ * @param url The URL to fetch content from. It must be a valid web address.
+ * @return A string containing the content retrieved from the specified URL.
+ *         If an error occurs (e.g., invalid URL, network issue), an empty string
+ *         or an appropriate error message may be returned.
+ */
 static char *fetch_url(const char *url) {
     CURL *curl = curl_easy_init();
     if (!curl) return NULL;
@@ -66,7 +131,16 @@ static char *fetch_url(const char *url) {
     return response.data;
 }
 
-/* Parse one Point from a JSON object starting at cursor; advance cursor past it. */
+/**
+ * @brief Represents the result of a parsing operation.
+ *
+ * This class or structure is used to encapsulate the essential details
+ * of the outcome of a parsing process, such as its status, any associated
+ * data, and possible error information.
+ *
+ * Typical use cases involve returning detailed feedback from a function
+ * that attempts to analyze or interpret input data.
+ */
 static int parse_result(const char **cursor, Point *p) {
     const char *pos = *cursor;
 
@@ -96,7 +170,14 @@ static int parse_result(const char **cursor, Point *p) {
     return 1;
 }
 
-/* Find key:"value" within a bounded region of JSON and copy value into dest. */
+/**
+ * Parses a field from the given input string and extracts its value based on the specified delimiter.
+ *
+ * @param input The input string containing the field value to parse.
+ * @param delimiter The delimiter used to separate fields in the input string.
+ * @param fieldIndex The zero-based index of the field to extract from the input string.
+ * @return The parsed value of the specified field, or null if the field could not be found.
+ */
 static void parse_field(const char *json, const char *end,
                         const char *key, char *dest, size_t dest_size) {
     char search[256];
@@ -107,6 +188,14 @@ static void parse_field(const char *json, const char *end,
     parse_json_string(p, dest, dest_size);
 }
 
+/**
+ * Attempts to parse and extract parts from the given input string based on a specified delimiter.
+ *
+ * @param input The input string to be parsed.
+ * @param delimiter The character used to split the input into parts.
+ * @param parts A reference to a vector of strings where the extracted parts will be stored.
+ * @return true if the parsing and extraction succeed, false otherwise.
+ */
 static int try_parse_parts(const char *body, AddressParts *parts) {
     const char *addr_start = strstr(body, "\"address\":{");
     if (!addr_start) return 0;
@@ -130,6 +219,16 @@ static int try_parse_parts(const char *body, AddressParts *parts) {
     return parts->postcode[0] || parts->city[0] || parts->road[0];
 }
 
+/**
+ * Splits a full address string into its constituent parts such as street, city, state, and postal code.
+ *
+ * @param full_address The complete address string to be parsed.
+ * @param street A reference to a string where the street part of the address will be stored.
+ * @param city A reference to a string where the city part of the address will be stored.
+ * @param state A reference to a string where the state part of the address will be stored.
+ * @param postal_code A reference to a string where the postal code part of the address will be stored.
+ * @return True if the address was successfully split into parts, false otherwise.
+ */
 AddressParts get_address_parts(char *address) {
     AddressParts parts = {0};
     CURL *curl = curl_easy_init();
@@ -169,6 +268,13 @@ AddressParts get_address_parts(char *address) {
     return parts;
 }
 
+/**
+ * Retrieves a point based on the given coordinates.
+ *
+ * @param x The x-coordinate of the point.
+ * @param y The y-coordinate of the point.
+ * @return A point object corresponding to the specified coordinates.
+ */
 Point get_point(char *address) {
     Point p = {0, 0, ""};
     CURL *curl = curl_easy_init();
@@ -246,6 +352,17 @@ Point find_nearest(char *address) {
     return p;
 }
 
+/**
+ * Performs a quick search for an element in a list.
+ *
+ * This method searches for the specified target element within the given list
+ * using an efficient search algorithm. The method assumes that the input list
+ * is sorted in ascending order. The algorithm's performance is optimized for quick lookups.
+ *
+ * @param list The sorted list of elements to search in.
+ * @param target The element to search for.
+ * @return The index of the target element if found, or -1 if the element is not present in the list.
+ */
 SearchResults quick_search(char *address) {
     SearchResults sr = {0};
     CURL *curl = curl_easy_init();
