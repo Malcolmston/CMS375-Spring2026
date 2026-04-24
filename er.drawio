@@ -1,0 +1,185 @@
+<mxfile host="app.diagrams.net" modified="2026-04-24T00:00:00.000Z" agent="Claude" version="21.0.0" type="device">
+  <diagram name="MedHealth ER Diagram" id="er-diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- Title -->
+        <mxCell id="title" value="MedHealth Database ER Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="600" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- USERS Table (Central) -->
+        <mxCell id="users" value="USERS&#xa;-----------&#xa;id (PK)&#xa;firstname&#xa;lastname&#xa;middlename&#xa;prefix&#xa;suffix&#xa;gender&#xa;phone&#xa;location (POINT)&#xa;email (UNIQUE)&#xa;age&#xa;status&#xa;blood&#xa;password&#xa;extra&#xa;employid&#xa;adminid&#xa;created_at&#xa;updated_at&#xa;deleted_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="680" y="100" width="180" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- USER_ROLE Table -->
+        <mxCell id="user_role" value="USER_ROLE&#xa;-----------&#xa;id (PK)&#xa;user_id (FK)&#xa;role&#xa;assigned_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="420" y="100" width="140" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- DIAGNOSIS Table -->
+        <mxCell id="diagnosis" value="DIAGNOSIS&#xa;-----------&#xa;id (PK)&#xa;notes&#xa;patient_id (FK)&#xa;condition&#xa;severity (0-5)&#xa;created_at&#xa;updated_at&#xa;deleted_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="420" y="220" width="140" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- LOGS Table -->
+        <mxCell id="logs" value="LOGS&#xa;-----------&#xa;id (PK)&#xa;user_id (FK)&#xa;action&#xa;severity&#xa;table_name&#xa;record_id&#xa;old_data (JSON)&#xa;new_data (JSON)&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="420" y="380" width="140" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- ALLERGY Table -->
+        <mxCell id="allergy" value="ALLERGY&#xa;-----------&#xa;id (PK)&#xa;allergy_name (UNIQUE)&#xa;allergy_type&#xa;description&#xa;created_at&#xa;updated_at&#xa;deleted_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="920" y="100" width="160" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- USER_ALLERGY Junction Table -->
+        <mxCell id="user_allergy" value="USER_ALLERGY&#xa;---------------&#xa;id (PK)&#xa;user_id (FK)&#xa;allergy_id (FK)&#xa;reaction&#xa;severity&#xa;notes&#xa;recorded_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="920" y="240" width="160" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- INSTITUTION Table -->
+        <mxCell id="institution" value="INSTITUTION&#xa;--------------&#xa;id (PK)&#xa;name&#xa;institution_type&#xa;phone&#xa;email&#xa;address&#xa;location (POINT)&#xa;created_at&#xa;updated_at&#xa;deleted_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1120" y="300" width="180" height="160" as="geometry" />
+        </mxCell>
+
+        <!-- INSTITUTION_USER Junction Table -->
+        <mxCell id="institution_user" value="INSTITUTION_USER&#xa;------------------&#xa;id (PK)&#xa;institution_id (FK)&#xa;user_id (FK)&#xa;role&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1120" y="480" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- VISIT Table -->
+        <mxCell id="visit" value="VISIT&#xa;--------&#xa;id (PK)&#xa;patient_id (FK)&#xa;institution_id (FK)&#xa;visit_type&#xa;scheduled_at&#xa;status&#xa;reason&#xa;notes&#xa;created_at&#xa;updated_at&#xa;deleted_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="140" y="200" width="160" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- DOCTOR_VISIT Table -->
+        <mxCell id="doctor_visit" value="DOCTOR_VISIT&#xa;-------------&#xa;id (PK)&#xa;visit_id (FK)&#xa;doctor_id (FK)&#xa;doctor_notes&#xa;diagnosis_summary&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="140" y="420" width="160" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- PRESCRIPTION Table -->
+        <mxCell id="prescription" value="PRESCRIPTION&#xa;--------------&#xa;id (PK)&#xa;patient_id (FK)&#xa;doctor_id (FK)&#xa;issue_date&#xa;expire_date&#xa;status&#xa;notes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="140" y="560" width="160" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- PARENT_RELATIONSHIP Table -->
+        <mxCell id="parent_relationship" value="PARENT_RELATIONSHIP&#xa;---------------------&#xa;parent_relationship_id (PK)&#xa;parent_id (FK)&#xa;patient_id (FK)&#xa;relationship&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="420" y="560" width="180" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- MEDICINE Table -->
+        <mxCell id="medicine" value="MEDICINE&#xa;---------&#xa;id (PK)&#xa;generic_name&#xa;brand_name&#xa;drug_class&#xa;form&#xa;standard_dose&#xa;controlled_substance&#xa;requires_prescription&#xa;stock_quantity&#xa;unit_of_measure&#xa;manufacturer&#xa;storage_requirements&#xa;created_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="680" y="480" width="180" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- VACCINE Table -->
+        <mxCell id="vaccine" value="VACCINE&#xa;--------&#xa;id (PK)&#xa;name&#xa;cvx_code&#xa;status&#xa;manufacturer&#xa;type&#xa;development&#xa;recommended_age&#xa;dose_count&#xa;lethal_dose_mg_per_kg&#xa;extra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="900" y="480" width="180" height="180" as="geometry" />
+        </mxCell>
+
+        <!-- PRESCRIPTION_ITEM Junction Table -->
+        <mxCell id="prescription_item" value="PRESCRIPTION_ITEM&#xa;-------------------&#xa;id (PK)&#xa;prescription_id (FK)&#xa;medicine_id (FK)&#xa;vaccine_id (FK)&#xa;dosage&#xa;frequency&#xa;route&#xa;duration_days&#xa;quantity_prescribed&#xa;instructions&#xa;filled_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="320" y="560" width="200" height="200" as="geometry" />
+        </mxCell>
+
+        <!-- DRUG_INTERACTION Table -->
+        <mxCell id="drug_interaction" value="DRUG_INTERACTION&#xa;-------------------&#xa;id (PK)&#xa;agent_1_type&#xa;agent_1_id&#xa;agent_2_type&#xa;agent_2_id&#xa;severity&#xa;description&#xa;recommendation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="900" y="680" width="180" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- PASSWORD_RESET_TOKENS Table -->
+        <mxCell id="password_reset_tokens" value="PASSWORD_RESET_TOKENS&#xa;------------------------&#xa;id (PK)&#xa;user_id (FK)&#xa;token (UNIQUE)&#xa;expires_at&#xa;created_at&#xa;used_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;spacingLeft=5;spacingRight=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="680" y="700" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Relationships (Edges) -->
+        <!-- users -> user_role -->
+        <mxCell id="rel1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="user_role">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> diagnosis -->
+        <mxCell id="rel2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="diagnosis">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> logs -->
+        <mxCell id="rel3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="logs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> allergy -> user_allergy -->
+        <mxCell id="rel4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="allergy" target="user_allergy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> user_allergy -->
+        <mxCell id="rel5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="user_allergy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> visit -->
+        <mxCell id="rel6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="visit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- institution -> visit -->
+        <mxCell id="rel7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="institution" target="visit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- visit -> doctor_visit -->
+        <mxCell id="rel8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="visit" target="doctor_visit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> doctor_visit -->
+        <mxCell id="rel9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="doctor_visit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> prescription (patient) -->
+        <mxCell id="rel10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="prescription">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- prescription -> prescription_item -->
+        <mxCell id="rel11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="prescription" target="prescription_item">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- medicine -> prescription_item -->
+        <mxCell id="rel12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="medicine" target="prescription_item">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- vaccine -> prescription_item -->
+        <mxCell id="rel13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="vaccine" target="prescription_item">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> parent_relationship (parent) -->
+        <mxCell id="rel14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="parent_relationship">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- institution -> institution_user -->
+        <mxCell id="rel15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="institution" target="institution_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> institution_user -->
+        <mxCell id="rel16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="institution_user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- users -> password_reset_tokens -->
+        <mxCell id="rel17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=ERone;endFill=1;startArrow=ERmany;startFill=0;strokeColor=#666666" edge="1" parent="1" source="users" target="password_reset_tokens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,260 @@
+<mxfile host="app.diagrams.net" modified="2026-04-24T00:00:00.000Z" agent="Claude" version="21.0.0" type="device">
+  <diagram name="MedHealth PHP Flow Diagram" id="flow-diagram">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="MedHealth PHP Application Flow" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="700" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- External Actors -->
+        <mxCell id="user" value="User&#xa;(Browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;align=center" vertex="1" parent="1">
+          <mxGeometry x="80" y="100" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="apache" value="Apache&#xa;(Web Server)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=center" vertex="1" parent="1">
+          <mxGeometry x="80" y="220" width="100" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Entry Points -->
+        <mxCell id="entry_login" value="login.php&#xa;(Login Form)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="80" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entry_register" value="register.php&#xa;(Registration)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="150" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entry_dashboard" value="dashboard.php&#xa;(Role Router)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="220" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entry_appointments" value="appointments.php&#xa;(Book/View)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="290" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entry_prescriptions" value="prescriptions.php&#xa;(View/Renew)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="360" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entry_visits" value="visits.php&#xa;(History)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="430" width="120" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entry_forgot_password" value="forgot-password.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="260" y="500" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Core Classes -->
+        <mxCell id="connect" value="Connect.php&#xa;(Singleton DB)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="520" y="150" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="account" value="Account.php&#xa;(Base Class)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="520" y="220" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="patient" value="Patient.php&#xa;(Extends Account)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="520" y="290" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="staff" value="Staff Classes&#xa;(Physician, Nurse, etc.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="520" y="360" width="140" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="admin" value="Admin.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;align=center" vertex="1" parent="1">
+          <mxGeometry x="520" y="430" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Traits -->
+        <mxCell id="traits" value="Traits&#xa;-----------&#xa;EditableUserTrait&#xa;VisitTrait&#xa;PrescribableTrait&#xa;EmployedTrait&#xa;DiagnosibleTrait" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="520" y="490" width="140" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Authentication Flow -->
+        <mxCell id="auth_flow" value="Authentication Flow&#xa;---------------------&#xa;1. GET /login → Show form&#xa;2. POST /login&#xa;   - CSRF validation&#xa;   - Session init (30min)&#xa;   - Role check (patient/staff/admin)&#xa;   - Set $_SESSION&#xa;3. Redirect → /dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="760" y="80" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Dashboard Routing -->
+        <mxCell id="dashboard_routing" value="Dashboard Routing&#xa;--------------------&#xa;Check $_SESSION['role']:&#xa;- PATIENT → /patient&#xa;- ADMIN → /admin&#xa;- Other → /staff&#xa;(Role-specific dashboards)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="760" y="220" width="200" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- API Endpoints -->
+        <mxCell id="api_nearest" value="nearest_institutions.php&#xa;API: Find nearby facilities" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=center" vertex="1" parent="1">
+          <mxGeometry x="760" y="340" width="160" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api_search_patient" value="search_patient.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=center" vertex="1" parent="1">
+          <mxGeometry x="760" y="400" width="160" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api_search_medicine" value="search_medicine.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=center" vertex="1" parent="1">
+          <mxGeometry x="760" y="445" width="160" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api_check_interaction" value="check_interaction.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10;align=center" vertex="1" parent="1">
+          <mxGeometry x="760" y="490" width="160" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Database Layer -->
+        <mxCell id="db_layer" value="Database Layer (MySQL)&#xa;------------------------&#xa;- Tables (18)&#xa;- Views (31)&#xa;- Stored Procedures&#xa;- Triggers&#xa;- Functions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="520" y="610" width="180" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Route Processing -->
+        <mxCell id="route_processing" value="Route Processing&#xa;-----------------&#xa;.htaccess (mod_rewrite)&#xa;- URL → PHP mapping&#xa;- Protected routes check&#xa;- Legacy redirects" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="80" y="350" width="140" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- Password Reset Flow -->
+        <mxCell id="password_reset" value="Password Reset Flow&#xa;----------------------&#xa;1. forgot-password:&#xa;   - Enter email&#xa;   - Generate token&#xa;   - Send email&#xa;2. reset-password:&#xa;   - Validate token&#xa;   - Update password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1000" y="80" width="180" height="130" as="geometry" />
+        </mxCell>
+
+        <!-- Patient Flows -->
+        <mxCell id="patient_book" value="Book Appointment&#xa;-------------------&#xa;1. Session check&#xa;2. Load Patient obj&#xa;3. POST: createVisit()&#xa;4. Store flash msg&#xa;5. Render with Tailwind" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1000" y="230" width="160" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="patient_prescriptions" value="View/Renew Prescriptions&#xa;----------------------------&#xa;1. Load Patient obj&#xa;2. getMyPrescriptions()&#xa;3. requestRenewal()&#xa;4. Render table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1000" y="360" width="160" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="patient_visits" value="View Visit History&#xa;---------------------&#xa;1. Load Patient obj&#xa;2. getMyVisits()&#xa;3. Render table" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1000" y="480" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Admin Components -->
+        <mxCell id="admin_users" value="admin/users.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=center" vertex="1" parent="1">
+          <mxGeometry x="1220" y="80" width="120" height="35" as="geometry" />
+        </mxCell>
+
+        <mxCell id="admin_institutions" value="admin/institutions.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;align=center" vertex="1" parent="1">
+          <mxGeometry x="1220" y="130" width="120" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- Other Components -->
+        <mxCell id="other_components" value="Other Components&#xa;-------------------&#xa;- lab-results.php&#xa;- schedule.php&#xa;- map.php (geolocation)&#xa;- logout.php" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="1220" y="200" width="150" height="100" as="geometry" />
+        </mxCell>
+
+        <!-- Response -->
+        <mxCell id="response" value="Response Output&#xa;---------------&#xa;- HTML (Tailwind CSS)&#xa;- JSON (API endpoints)&#xa;- Redirects" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;align=left;spacingLeft=5;verticalAlign=top" vertex="1" parent="1">
+          <mxGeometry x="760" y="560" width="140" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Connections from User to Entry Points -->
+        <mxCell id="conn1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="entry_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="entry_register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="entry_dashboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="entry_appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="entry_prescriptions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="entry_visits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Connection to Apache -->
+        <mxCell id="conn7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="user" target="apache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Apache to .htaccess -->
+        <mxCell id="conn8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="apache" target="route_processing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Entry Points to Connect -->
+        <mxCell id="conn9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="entry_login" target="connect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="entry_dashboard" target="connect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="entry_appointments" target="connect">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Connect to Account -->
+        <mxCell id="conn12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="connect" target="account">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Account to Patient/Staff/Admin -->
+        <mxCell id="conn13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="account" target="patient">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="account" target="staff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="account" target="admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="account" target="traits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Account Classes to DB -->
+        <mxCell id="conn17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="patient" target="db_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="staff" target="db_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- API to DB -->
+        <mxCell id="conn19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="api_nearest" target="db_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DB to Response -->
+        <mxCell id="conn20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="db_layer" target="response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Response to User -->
+        <mxCell id="conn21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="response" target="user">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Route to Entry Points -->
+        <mxCell id="conn22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="route_processing" target="entry_login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="route_processing" target="entry_register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="conn24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jetty=auto;endArrow=classic;endFill=1;strokeColor=#666666" edge="1" parent="1" source="route_processing" target="entry_appointments">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
