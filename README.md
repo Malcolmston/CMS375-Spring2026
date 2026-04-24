@@ -74,6 +74,13 @@ MAIL_HOST=mailpit
 MAIL_PORT=1025
 ```
 
+### Diagrams
+
+- **[er.drawio](er.drawio)** — Database ER diagram showing all 18 tables and their relationships
+- **[flow.drawio](flow.drawio)** — PHP application flow diagram showing request routing, classes, and data flow
+
+---
+
 ### routing diagram:
 
 ```mermaid
@@ -111,6 +118,228 @@ journey
 ```
 
 ------
+
+## User Role Capabilities
+
+There are 12 roles. The tables below are derived directly from each class's trait composition.
+
+### Capability matrix
+
+`✅` = full access · `📖` = read-only · `➕` = create/write · `❌` = not available
+
+| Capability | Patient | Guardian | Physician | Surgeon | Nurse | Pharmacist | Radiologist | Lab Tech | Receptionist | EMS | Therapist | Billing | Admin |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Login / register** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Login with staff ID** | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Change own password** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Edit own profile** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Create / cancel visits** | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| **View patient visits** | 📖 own | 📖 deps | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| **Write diagnoses** | ❌ | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ |
+| **Create prescriptions** | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **View / fill prescriptions** | 📖 own | 📖 deps | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Check drug interactions** | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Check allergy conflicts** | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Request prescription refill** | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **View own allergies / diagnoses** | ✅ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **View staff & institution roster** | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **View patient list** | ❌ | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Manage guardians / dependents** | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Hire / fire staff** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Assign / revoke roles** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Create institutions** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Soft-delete / restore users** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Hard-delete users** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Paginated user / institution list** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+
+---
+
+### Per-role detail
+
+#### Patient — `account/Patient.php`
+Extends `Account` · traits: `EditableUserTrait`, `VisitTrait`, `PrescribableTrait`
+
+| Method | Description |
+|---|---|
+| `login(email, password)` | Authenticates against `view_users` (no role check) |
+| `register()` | Inserts new patient record via `CALL insert_user()` |
+| `getMyVisits()` | All visits for this patient from `view_full_visit` |
+| `createVisit(...)` | Schedules a new visit via `CALL create_visit()` |
+| `cancelVisit(visitId)` | Cancels a scheduled visit |
+| `getMyPrescriptions()` | Own prescription history |
+| `requestRenewal(prescriptionId)` | Requests a refill from the prescribing doctor |
+| `getMyAllergies()` | Own allergy records |
+| `getMyDiagnoses()` | Own diagnosis records |
+| `changeMyPassword(old, new)` | Verifies old hash then updates via `CALL update_password()` |
+| `updateUserProfile(...)` | Updates own profile via `CALL update_user()` |
+
+---
+
+#### Guardian — `account/Gaurduan.php`
+Extends `Patient` (inherits all Patient capabilities)
+
+| Method | Description |
+|---|---|
+| `addChild(patientId, relationship)` | Links a dependent patient via `CALL add_guardian()` |
+| `getMyPatients()` | All patients this guardian is responsible for |
+| `getMyDependents()` | Alias — same result set as `getMyPatients()` |
+| `getGuardiansForPatient(patientId)` | Lists all guardians for a given patient |
+
+---
+
+#### Physician — `account/Physician.php`
+Extends `Account` · traits: `DiagnosibleTrait`, `EmployedTrait`, `PrescribableTrait`, `VisitTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `login(email, password)` | Role-gated to `PHYSICIAN` via `view_user_role_pwd` |
+| `loginWithId(email, password, employeeId)` | Login with staff employee ID |
+| `diagnose(patientId, condition, severity, notes)` | Creates a diagnosis record |
+| `updateDiagnosis(diagnosisId, severity, notes)` | Edits an existing diagnosis |
+| `getDiagnosesByPatient(patientId)` | Retrieves all diagnoses for a patient |
+| `createPrescription(patientId, notes, issueDate, expireDate)` | Opens a new prescription |
+| `addPrescriptionItem(prescriptionId, medicine, ...)` | Adds a medicine line to a prescription |
+| `addVaccineItem(prescriptionId, vaccine, ...)` | Adds a vaccine line to a prescription |
+| `renewPrescription(prescriptionId, expireDate)` | Extends a prescription's expiry |
+| `cancelPrescription(prescriptionId)` | Voids a prescription |
+| `checkDrugInteractions(medicineA, medicineB)` | Safety check before prescribing |
+| `checkAllergyMedicationConflict(patientId, medicine)` | Allergy safety check |
+| `getRenewalRequests()` | Lists refill requests for the doctor's own prescriptions |
+| `createVisit(...)` / `cancelVisit(visitId)` | Manage patient appointments |
+| `createDoctorVisit(visitId, doctorId, notes, diagnosis)` | Records clinical notes for a visit |
+| `getPatients()` / `getPatientById(id)` | Search/view patients at the institution |
+| `getAppointments(institutions, status, limit)` | Upcoming appointments at the institution |
+
+---
+
+#### Surgeon — `account/Surgeon.php`
+Extends `Account` · same traits as **Physician**
+
+Identical capabilities to Physician. Separate class for role-gating — a `SURGEON` cannot log in as a `PHYSICIAN` and vice versa.
+
+---
+
+#### Nurse — `account/Nurse.php`
+Extends `Account` · traits: `DiagnosibleTrait`, `EmployedTrait`, `VisitTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `diagnose(...)` / `updateDiagnosis(...)` | Can record and update diagnoses |
+| `createVisit(...)` / `cancelVisit(...)` | Can schedule and cancel appointments |
+| `getVisitsByPatient(patientId)` | View all visits for a patient |
+| `getPatients()` / `getPatientById(id)` | Browse patient list at institution |
+| `getAppointments(...)` | View upcoming appointments |
+| *(no prescription access)* | Cannot create or view prescriptions |
+
+---
+
+#### Pharmacist — `account/Pharmacist.php`
+Extends `Account` · traits: `EmployedTrait`, `PrescribableTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `getPrescriptionsToFill(institutions)` | Queues prescriptions awaiting dispensing |
+| `addPrescriptionItem(...)` / `addVaccineItem(...)` | Can add items to existing prescriptions |
+| `cancelPrescription(...)` / `renewPrescription(...)` | Manage prescription status |
+| `checkDrugInteractions(a, b)` | Drug safety check |
+| `checkAllergyMedicationConflict(...)` | Allergy safety check |
+| `checkInteraction(type1, id1, type2, id2)` | Generic medicine/vaccine interaction check |
+| *(no visit or diagnosis access)* | Cannot create visits or diagnoses |
+
+---
+
+#### Radiologist — `account/Radiologist.php`
+Extends `Account` · traits: `DiagnosibleTrait`, `EmployedTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `diagnose(...)` / `updateDiagnosis(...)` | Records radiology findings as diagnoses |
+| `getDiagnosesByPatient(patientId)` | Reads diagnoses for a patient |
+| `getPatients()` / `getPatientById(id)` | Browse patients at institution |
+| *(no prescription or visit access)* | Cannot prescribe or schedule visits |
+
+---
+
+#### Lab Tech — `account/LabTech.php`
+Extends `Account` · traits: `DiagnosibleTrait`, `EmployedTrait`, `StaffLoginTrait`
+
+Same interface as **Radiologist** — can record diagnoses (lab results) and view patients, but cannot prescribe or schedule visits.
+
+---
+
+#### Receptionist — `account/Receptionist.php`
+Extends `Account` · traits: `EmployedTrait`, `VisitTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `createVisit(...)` / `cancelVisit(visitId)` | Schedules and cancels patient appointments |
+| `getVisitsByPatient(patientId)` | Views all visits for a patient |
+| `countActiveVisits(patientId)` | Counts upcoming scheduled visits |
+| `getAppointments(institutions, status, limit)` | Institution-wide appointment queue |
+| `getPatients()` / `getPatientById(id)` | Browse patient list |
+| *(no prescription or diagnosis access)* | Cannot prescribe or diagnose |
+
+---
+
+#### EMS — `account/Ems.php`
+Extends `Account` · traits: `DiagnosibleTrait`, `EmployedTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `diagnose(...)` / `updateDiagnosis(...)` | Records field diagnoses |
+| `getDiagnosesByPatient(patientId)` | Reads existing diagnoses |
+| `getPatients()` / `getPatientById(id)` | Look up patients |
+| *(no prescription, visit scheduling, or admin access)* | Emergency triage only |
+
+---
+
+#### Therapist — `account/Therapist.php`
+Extends `Account` · traits: `DiagnosibleTrait`, `EmployedTrait`, `StaffLoginTrait`
+
+Same interface as **EMS** — can record and read diagnoses and view patients. No prescription or visit-scheduling access.
+
+---
+
+#### Billing — `account/Billing.php`
+Extends `Account` · traits: `EmployedTrait`, `StaffLoginTrait`
+
+| Method | Description |
+|---|---|
+| `viewMyInstitutions()` | Institutions this billing user is associated with |
+| `getPatients()` / `getPatientById(id)` | Look up patients for billing purposes |
+| `getAppointments(institutions, ...)` | View appointment schedule |
+| `getPrescriptionsToFill(institutions)` | View prescriptions (read-only for billing audit) |
+| *(no clinical write access)* | Cannot diagnose, prescribe, or schedule visits |
+
+---
+
+#### Admin — `account/Admin.php`
+Extends `Account` · traits: `EmployedTrait`, `EditableUserTrait`, `AdminEditableTrait`
+Login uses `adminid` (separate from `employid`).
+
+| Method | Description |
+|---|---|
+| `hire(userId, institutionId, role)` | Assigns a user to an institution with a role |
+| `fire(institutionUserId)` | Removes an employee from an institution |
+| `terminateEmployee(institutionUserId)` | Marks employment as terminated |
+| `updateEmployeeRole(institutionUserId, newRole)` | Changes a staff member's role |
+| `assignRole(userId, role)` | Grants a user an additional role |
+| `revokeRole(userId, role)` | Removes a role from a user |
+| `createInstitution(name, type, phone, email, address)` | Registers a new institution |
+| `viewAllStaff()` | Lists all staff system-wide |
+| `viewAllInstitutions()` | Lists all institutions |
+| `viewEmployees()` / `viewEmployee(id)` | Browse employees at admin's institution |
+| `viewInstitutionDoctors(id)` / `viewInstitutionNurses(id)` / `viewInstitutionPharmacists(id)` | Filtered staff views |
+| `getUsers(filter, search, page, perPage)` | Paginated user list with search |
+| `getUserCounts()` | Counts by role / status |
+| `getInstitutions(page, perPage)` / `getInstitutionCount()` | Paginated institution management |
+| `getExpiredPrescriptions()` | Audit view of expired prescriptions |
+| `softDeleteUser(userId)` | Soft-deletes a user (sets `deleted_at`) |
+| `restoreUser(userId)` | Reverses a soft delete |
+| `hardDeleteUser(userId)` | Permanently removes a user record |
+| `updateUserProfile(userId, ...)` | Admin-edits any user's profile |
+
+---
 
 ## Important Code — Functions & Snippets
 
